@@ -1,0 +1,1963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohd Mustafa Raza | Administration Manager | Process Automation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Libre+Baskerville:wght@400;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ================================
+           CSS VARIABLES & BASE STYLES
+        ================================ */
+        :root {
+            --navy: #1a365d;
+            --navy-light: #2c5282;
+            --charcoal: #2d3748;
+            --slate: #4a5568;
+            --gray-light: #f7fafc;
+            --accent: #3182ce;
+            --accent-light: #63b3ed;
+            --white: #ffffff;
+            --gradient-1: linear-gradient(135deg, #1a365d 0%, #2c5282 50%, #3182ce 100%);
+            --gradient-2: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 20px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 40px rgba(0,0,0,0.12);
+            --shadow-hover: 0 20px 50px rgba(0,0,0,0.15);
+        }
+
+        /* ================================
+           STICKY HEADER
+        ================================ */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .header.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 2px 30px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-logo-img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent);
+        }
+
+        .header-logo-text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--navy);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .header-nav {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .header-nav a {
+            text-decoration: none;
+            color: var(--charcoal);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            font-size: 0.9rem;
+            letter-spacing: 0.05em;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .header-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .header-nav a:hover {
+            color: var(--accent);
+        }
+
+        .header-nav a:hover::after {
+            width: 100%;
+        }
+
+        .header-cta {
+            padding: 10px 24px;
+            background: var(--gradient-1);
+            color: white;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(49, 130, 206, 0.4);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--navy);
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .header-nav {
+                position: fixed;
+                top: 77px;
+                left: 0;
+                right: 0;
+                background: rgba(255, 255, 255, 0.98);
+                backdrop-filter: blur(10px);
+                flex-direction: column;
+                padding: 20px;
+                gap: 15px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: all 0.3s ease;
+            }
+
+            .header-nav.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .header-logo-text {
+                font-size: 1.1rem;
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Libre Baskerville', Georgia, 'Times New Roman', serif;
+            background: var(--white);
+            color: var(--charcoal);
+            line-height: 1.8;
+            overflow-x: hidden;
+            font-weight: 400;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            letter-spacing: 0.01em;
+        }
+
+        /* ================================
+           UTILITY CLASSES
+        ================================ */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 3.2rem;
+            font-weight: 600;
+            color: var(--navy);
+            text-align: center;
+            margin-bottom: 16px;
+            letter-spacing: 0.02em;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--slate);
+            font-size: 1.1rem;
+            margin-bottom: 60px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ================================
+           ANIMATIONS
+        ================================ */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes gradientMove {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes flowRight {
+            0% { transform: translateX(-10px); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateX(10px); opacity: 0; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Waterfall particle animation */
+        @keyframes particleFall {
+            0% {
+                transform: translateY(-10px) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(100vh) translateX(30px);
+                opacity: 0;
+            }
+        }
+
+        @keyframes waveFlow {
+            0% {
+                transform: translateX(0) translateY(0);
+            }
+            50% {
+                transform: translateX(-25%) translateY(-15px);
+            }
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.2s; }
+        .delay-3 { transition-delay: 0.3s; }
+        .delay-4 { transition-delay: 0.4s; }
+        .delay-5 { transition-delay: 0.5s; }
+        .delay-6 { transition-delay: 0.6s; }
+
+        /* ================================
+           HERO SECTION
+        ================================ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: linear-gradient(135deg, #1a365d 0%, #2c5282 25%, #3182ce 50%, #2c5282 75%, #1a365d 100%);
+            background-size: 400% 400%;
+            animation: gradientMove 15s ease infinite;
+            overflow: hidden;
+            padding-top: 77px;
+        }
+
+        .hero-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .hero-photo-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-photo-frame {
+            position: relative;
+            width: 350px;
+            height: 350px;
+        }
+
+        .hero-photo-bg {
+            position: absolute;
+            inset: 0;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        .hero-photo-placeholder {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid rgba(255,255,255,0.3);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-photo-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-photo-placeholder i {
+            font-size: 4rem;
+            color: rgba(255,255,255,0.4);
+        }
+
+        .photo-upload-hint {
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.7);
+            white-space: nowrap;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        /* Floating particles - waterfall effect */
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: particleFall linear infinite;
+        }
+
+        /* Wave container for mountain/water feel */
+        .wave-container {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            opacity: 0.15;
+        }
+
+        .wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 200%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(255, 255, 255, 0.2), transparent);
+            animation: waveFlow 10s ease-in-out infinite;
+        }
+
+        .wave:nth-child(2) {
+            animation-duration: 15s;
+            animation-delay: -5s;
+            opacity: 0.7;
+        }
+
+        .wave:nth-child(3) {
+            animation-duration: 20s;
+            animation-delay: -10s;
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: left;
+            color: var(--white);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 8px 24px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255,255,255,0.2);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .hero-name {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 4.5rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            animation: fadeInUp 0.8s ease 0.2s forwards;
+            opacity: 0;
+            letter-spacing: 0.03em;
+            line-height: 1.2;
+        }
+
+        .hero-title {
+            font-size: 1.4rem;
+            font-weight: 400;
+            opacity: 0;
+            margin-bottom: 30px;
+            animation: fadeInUp 0.8s ease 0.4s forwards;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .hero-statement {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.6s forwards;
+            color: rgba(255,255,255,0.85);
+            padding: 24px 32px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--white);
+            font-size: 0.85rem;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.8s forwards;
+        }
+
+        .hero-scroll i {
+            display: block;
+            margin-top: 10px;
+            animation: float 2s ease-in-out infinite;
+        }
+
+        /* ================================
+           VALUE SECTION
+        ================================ */
+        .value-section {
+            background: var(--gray-light);
+        }
+
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .value-card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(0,0,0,0.04);
+        }
+
+        .value-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .value-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient-1);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 1.8rem;
+            color: var(--white);
+            transition: transform 0.3s ease;
+        }
+
+        .value-card:hover .value-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .value-card h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--navy);
+            margin-bottom: 12px;
+        }
+
+        .value-card p {
+            color: var(--slate);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* ================================
+           PROJECTS SECTION
+        ================================ */
+        .projects-section {
+            background: var(--white);
+        }
+
+        .project-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid rgba(0,0,0,0.05);
+            overflow: hidden;
+            transition: all 0.5s ease;
+        }
+
+        .project-card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-5px);
+        }
+
+        .project-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .project-number {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--white);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .project-title {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--navy);
+            margin-bottom: 8px;
+            letter-spacing: 0.01em;
+            line-height: 1.4;
+        }
+
+        .project-desc {
+            color: var(--slate);
+            font-size: 0.95rem;
+        }
+
+        .project-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .feature-tag {
+            background: var(--gray-light);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: var(--charcoal);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-tag:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        .feature-tag i {
+            color: var(--accent);
+            transition: all 0.3s ease;
+        }
+
+        .feature-tag:hover i {
+            color: white;
+        }
+
+        /* Automation Flow Visualization - ENHANCED */
+        .automation-flow {
+            background: linear-gradient(135deg, #f8fafc 0%, #edf2f7 100%);
+            border-radius: 16px;
+            padding: 40px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .flow-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .flow-step.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .flow-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--white);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--navy);
+            box-shadow: var(--shadow-sm);
+            border: 2px solid var(--gray-light);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .flow-step:hover .flow-icon {
+            border-color: var(--accent);
+            transform: scale(1.15) rotate(5deg);
+            box-shadow: var(--shadow-md);
+        }
+
+        .flow-label {
+            font-size: 0.8rem;
+            color: var(--slate);
+            font-weight: 500;
+            text-align: center;
+            max-width: 80px;
+        }
+
+        .flow-arrow {
+            color: var(--accent);
+            font-size: 1.2rem;
+            opacity: 0;
+            transition: all 0.5s ease;
+            animation: flowRight 2s ease-in-out infinite;
+        }
+
+        .flow-arrow.visible {
+            opacity: 0.6;
+        }
+
+        /* Processing node special animation */
+        .flow-step.processing .flow-icon {
+            background: linear-gradient(135deg, #3182ce 0%, #2c5282 100%);
+            color: white;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        /* Multiple icons animation */
+        .flow-multiple {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .flow-multiple .flow-icon {
+            width: 45px;
+            height: 45px;
+            font-size: 1rem;
+        }
+
+        /* ================================
+           PROCESS SECTION
+        ================================ */
+        .process-section {
+            background: var(--navy);
+            color: var(--white);
+        }
+
+        .process-section .section-title {
+            color: var(--white);
+        }
+
+        .process-section .section-subtitle {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .process-timeline {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 20px;
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .process-timeline::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 60px;
+            right: 60px;
+            height: 2px;
+            background: rgba(255,255,255,0.2);
+            z-index: 0;
+        }
+
+        .process-step {
+            flex: 1;
+            min-width: 180px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .process-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .process-step:hover .process-icon {
+            background: var(--accent);
+            border-color: var(--accent);
+            transform: scale(1.1);
+        }
+
+        .process-step h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .process-step p {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.6);
+        }
+
+        /* ================================
+           TOOLS SECTION
+        ================================ */
+        .tools-section {
+            background: var(--gray-light);
+        }
+
+        .tools-disclaimer {
+            text-align: center;
+            padding: 16px 24px;
+            background: rgba(49, 130, 206, 0.1);
+            border-radius: 10px;
+            color: var(--navy);
+            font-size: 0.95rem;
+            margin-bottom: 50px;
+            border: 1px solid rgba(49, 130, 206, 0.2);
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+        }
+
+        .tool-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .tool-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 1.5rem;
+            color: var(--white);
+            transition: transform 0.3s ease;
+        }
+
+        .tool-card:hover .tool-icon {
+            transform: scale(1.1) rotate(-5deg);
+        }
+
+        .tool-card h4 {
+            font-size: 0.95rem;
+            color: var(--navy);
+            font-weight: 600;
+        }
+
+        /* ================================
+           ROLES SECTION
+        ================================ */
+        .roles-section {
+            background: var(--white);
+        }
+
+        .roles-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .role-badge {
+            padding: 16px 28px;
+            background: var(--white);
+            border: 2px solid var(--navy);
+            border-radius: 50px;
+            font-weight: 500;
+            color: var(--navy);
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .role-badge:hover {
+            background: var(--navy);
+            color: var(--white);
+            transform: scale(1.05);
+        }
+
+        /* ================================
+           CTA SECTION
+        ================================ */
+        .cta-section {
+            background: var(--gradient-1);
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        .cta-section h2 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 3rem;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 16px;
+            letter-spacing: 0.02em;
+        }
+
+        .cta-section p {
+            color: rgba(255,255,255,0.8);
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 16px 36px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--white);
+            color: var(--navy);
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid rgba(255,255,255,0.5);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: var(--white);
+        }
+
+        /* ================================
+           FOOTER
+        ================================ */
+        footer {
+            background: var(--charcoal);
+            color: rgba(255,255,255,0.6);
+            text-align: center;
+            padding: 30px;
+            font-size: 0.9rem;
+        }
+
+        /* ================================
+           RESPONSIVE DESIGN
+        ================================ */
+        @media (max-width: 768px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+            }
+
+            .hero-content {
+                text-align: center;
+            }
+
+            .hero-photo-frame {
+                width: 250px;
+                height: 250px;
+            }
+
+            .hero-name {
+                font-size: 2.5rem;
+            }
+
+            .hero-title {
+                font-size: 1.1rem;
+            }
+
+            .hero-statement {
+                font-size: 1rem;
+                padding: 20px;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .project-card {
+                padding: 24px;
+            }
+
+            .project-title {
+                font-size: 1.25rem;
+            }
+
+            .automation-flow {
+                padding: 20px;
+                gap: 15px;
+            }
+
+            .flow-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+
+            .process-timeline::before {
+                display: none;
+            }
+
+            .process-step {
+                min-width: 140px;
+            }
+
+            .cta-section h2 {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .flow-arrow {
+                display: none;
+            }
+
+            .automation-flow {
+                flex-direction: column;
+            }
+
+            .project-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .project-number {
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================================
+         STICKY HEADER
+    ================================ -->
+    <header class="header">
+        <div class="header-content">
+            <div class="header-logo">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='45' height='45' viewBox='0 0 45 45'%3E%3Ccircle cx='22.5' cy='22.5' r='22.5' fill='%233182ce'/%3E%3Ctext x='22.5' y='30' font-family='Arial' font-size='20' font-weight='bold' fill='white' text-anchor='middle'%3EMR%3C/text%3E%3C/svg%3E" alt="Logo" class="header-logo-img">
+                <span class="header-logo-text">Mustafa Raza</span>
+            </div>
+            <nav class="header-nav" id="headerNav">
+                <a href="#about">About</a>
+                <a href="#projects">Projects</a>
+                <a href="#skills">Skills</a>
+                <a href="#roles">Roles</a>
+                <a href="https://wa.me/+9710566796675" class="header-cta" target="_blank">
+                    <i class="fab fa-whatsapp"></i>
+                    Let's Talk
+                </a>
+            </nav>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- ================================
+         HERO SECTION
+    ================================ -->
+    <section class="hero" id="about">
+        <!-- Floating particles for waterfall effect -->
+        <div id="particles-container"></div>
+        
+        <!-- Wave animation -->
+        <div class="wave-container">
+            <div class="wave"></div>
+            <div class="wave"></div>
+            <div class="wave"></div>
+        </div>
+
+        <div class="hero-container">
+            <!-- Photo Section -->
+            <div class="hero-photo-section">
+                <div class="hero-photo-frame">
+                    <div class="hero-photo-bg"></div>
+                    <div class="hero-photo-placeholder">
+                        <img src="https://www.mccgroupuae.ae/assets/team/raza.jpg" alt="Mohd Mustafa Raza">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Section -->
+            <div class="hero-content">
+                <div class="hero-badge">Executive Portfolio</div>
+                <h1 class="hero-name">Mohd Mustafa Raza</h1>
+                <p class="hero-title">Administration Manager | HR & IT Operations | Process Automation</p>
+                <div class="hero-statement">
+                    <i class="fas fa-quote-left" style="opacity: 0.5; margin-right: 10px;"></i>
+                    I design systems that manage people, processes, and operations — not technical repair work.
+                    <i class="fas fa-quote-right" style="opacity: 0.5; margin-left: 10px;"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div class="hero-scroll">
+            <span>Scroll to explore</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- ================================
+         VALUE SECTION
+    ================================ -->
+    <section class="section value-section">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll">What I Deliver</h2>
+            <p class="section-subtitle animate-on-scroll">Strategic operations management that transforms organizational efficiency</p>
+            
+            <div class="value-grid">
+                <div class="value-card animate-on-scroll delay-1">
+                    <div class="value-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3>Administration & Office Operations Control</h3>
+                    <p>Streamlined administrative processes ensuring seamless day-to-day operations with measurable efficiency gains.</p>
+                </div>
+                
+                <div class="value-card animate-on-scroll delay-2">
+                    <div class="value-icon">
+                        <i class="fas fa-users-cog"></i>
+                    </div>
+                    <h3>HR Coordination & Workforce Governance</h3>
+                    <p>Comprehensive workforce management including attendance, compliance, and employee lifecycle administration.</p>
+                </div>
+                
+                <div class="value-card animate-on-scroll delay-3">
+                    <div class="value-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>Technology Procurement & Vendor Management</h3>
+                    <p>Strategic vendor relationships and procurement processes that optimize costs while ensuring quality delivery.</p>
+                </div>
+                
+                <div class="value-card animate-on-scroll delay-4">
+                    <div class="value-icon">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <h3>IT Operations & Systems Oversight</h3>
+                    <p>End-to-end IT operations management ensuring system reliability, security, and business continuity.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================
+         FLAGSHIP PROJECTS SECTION
+    ================================ -->
+    <section class="section projects-section" id="projects">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll">Flagship Automation Projects</h2>
+            <p class="section-subtitle animate-on-scroll">Systems I designed to eliminate manual work and drive operational excellence</p>
+
+            <!-- Project 1 -->
+            <div class="project-card animate-on-scroll">
+                <div class="project-header">
+                    <div class="project-number">01</div>
+                    <div>
+                        <h3 class="project-title">One-Click Automated Timesheet Email System</h3>
+                        <p class="project-desc">Transforming hours of manual work into a single-click operation</p>
+                    </div>
+                </div>
+                <div class="project-features">
+                    <span class="feature-tag"><i class="fas fa-check"></i> One-click HTML email generation</span>
+                    <span class="feature-tag"><i class="fas fa-check"></i> Auto-attached timesheets</span>
+                    <span class="feature-tag"><i class="fas fa-check"></i> 1000+ simultaneous recipients</span>
+                    <span class="feature-tag"><i class="fas fa-check"></i> Scheduled & error-free delivery</span>
+                </div>
+                <div class="automation-flow" data-project="1">
+                    <div class="flow-step">
+                        <div class="flow-icon"><i class="fas fa-mouse-pointer"></i></div>
+                        <span class="flow-label">One Click</span>
+                    </div>
+                    <i class="fas fa-arrow-right flow-arrow"></i>
+                    <div class="flow-step processing">
+                        <div class="flow-icon"><i class="fas fa-cogs"></i></div>
+                        <span class="flow-label">Process</span>
+                    </div>
+                    <i class="fas fa-arrow-right flow-arrow"></i>
+                    <div class="flow-step">
+                        <div class="flow-icon"><i class="fas fa-file-alt"></i></div>
+                        <span class="flow-label">HTML Email</span>
+                    </div>
+                    <i class="fas fa-arrow-right flow-arrow"></i>
+                    <div class="flow-step">
+                        <div class="flow-icon"><i class="fas fa-paperclip"></i></div>
+                        <span class="flow-label">Attach</span>
+                    </div>
+                    <i class="fas fa-arrow-right flow-arrow"></i>
+                    <div class="flow-multiple">
+                        <div class="flow-icon"><i class="fas fa-user"></i></div>
+                        <div class="flow-icon"><i class="fas fa-user"></i></div>
+                        <div class="flow-icon"><i class="fas fa-user"></i></div>
+                    </div>
+                    <span class="flow-label">1000+ Clients</span>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="project-card animate-on-scroll">
+                <div class="project-header">
+                    <div class="project-number">02</div>
+                    <div>
+                        <h3 class="project-title">Automated Supplier Attendance Notification System</h3>
+                        <p class="project-desc">Zero-touch daily attendance reporting to all suppliers</p>
+                    </div>
+                </div>
+                <div class="project-features">
+                    <span class="feature-tag"><i class="fas fa-check"></i> Daily ERP data extraction</span>
+                    <span class="feature-tag"><i class="fas fa-check"></i> Clean Excel format</span>
+                    <span class="feature-tag"><i class="fas fa-check"></i> Auto-emailed to suppliers</span>
+                    <span class="feature-tag"><i class="fas fa-check"></i> Zero manual follow-up</span>
+                </div>
+                <div class="automation-flow" data-project="2">
+                    <div class="flow-step">
+                        <div class="flow-icon"><i class="fas fa-database"></i></div>
+                        <span class="flow-label">ERP System</span>
+                    </div>
+                    <i class="fas fa-arrow-right flow-arrow"></i>
+                    <div class="flow-step processing">
+                        <div class="flow-icon"><i class="fas fa-cogs"></i></div>
+                        <span class="flow-label">Auto Extract</span>
+                    </div>
+                    <i class="fas fa-arrow-right flow-arrow"></i>
+                    <div class="flow-step">
+                        <div class="flow-icon"><i class="fas fa-filter"></i></div>
+                        <span class="flow-label">Clean Data</span>
+                    </div>
+                    <i class="fas fa-arrow-right flow-arrow"></i>
+                    <div class="flow-step">
+                        <div class="flow-icon"><i class="fas fa-file-excel"></i></div>
+                        <span class="flow-label">Excel Report</span>
+                    </div>
+                    <i class="fas fa-arrow-right flow-arrow"></i>
+                    <div class="flow-step">
+                        <div class="flow-icon"><i class="fas fa-envelope"></i></div>
+                        <span class="flow-label">Email Suppliers</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="project-card animate-on-scroll">
+                <div class="project-header">
+                    <div class="project-number">03</div>
+                    <div>
+                        <h3 class="project-title">Automated Invoice & Timesheet Follow-Up Scheduler</h3>
+                        <p class="project-desc">Intelligent reminder system that eliminates payment delays</p>
+                    </div>
+                </div>
+                <div class="project-features">
+                    <span class="feature-tag"><i class="fas fa-check"></i> Auto timesheet follow-ups</span>
+                    <span class="feature-tag"><i class="fas fa-check"></i> Scheduled invoice reminders</span>
+                    <span class="feature-tag"><i class="fas fa-check"></i> Reduced payment delays</span>
+                    <span class="feature-tag"><i class="fas fa-check"></i> No manual chasing</span>
+                </div>
+                <div class="automation-flow" data-project="3">
+                    <div class="flow-step">
+                        <div class="flow-icon"><i class="fas fa-calendar-alt"></i></div>
+                        <span class="flow-label">Schedule Set</span>
+                    </div>
+                    <i class="fas fa-arrow-right flow-arrow"></i>
+                    <div class="flow-step processing">
+                        <div class="flow-icon"><i class="fas fa-clock"></i></div>
+                        <span class="flow-label">Timer Triggers</span>
+                    </div>
+                    <i class="fas fa-arrow-right flow-arrow"></i>
+                    <div class="flow-step">
+                        <div class="flow-icon"><i class="fas fa-bell"></i></div>
+                        <span class="flow-label">Reminder</span>
+                    </div>
+                    <i class="fas fa-arrow-right flow-arrow"></i>
+                    <div class="flow-step">
+                        <div class="flow-icon"><i class="fas fa-envelope-open-text"></i></div>
+                        <span class="flow-label">Email Sent</span>
+                    </div>
+                    <i class="fas fa-arrow-right flow-arrow"></i>
+                    <div class="flow-step">
+                        <div class="flow-icon"><i class="fas fa-check-circle"></i></div>
+                        <span class="flow-label">Confirmed</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 4 -->
+            <div class="project-card animate-on-scroll">
+                <div class="project-header">
+                    <div class="project-number">04</div>
+                    <div>
+                        <h3 class="project-title">ERP Attendance to Single-Format Excel Automation</h3>
+                        <p class="project-desc">Unified attendance data format for all departments</p>
+                    </div>
+                </div>
+                <div class="project-features">
+                    <span class="feature-tag"><i class="fas fa-check"></i> Auto-pull from ERP</span>
+                    <span class="feature-tag"><i class="fas fa-check"></i> Standardized format</span>
+                    <span class="feature-tag"><i class="fas fa-check"></i> Multi-department use</span>
+                    <span class="feature-tag"><i class="fas fa-check"></i> HR, Accounts, Management ready</span>
+                </div>
+                <div class="automation-flow" data-project="4">
+                    <div class="flow-step">
+                        <div class="flow-icon"><i class="fas fa-database"></i></div>
+                        <span class="flow-label">ERP Data</span>
+                    </div>
+                    <i class="fas fa-arrow-right flow-arrow"></i>
+                    <div class="flow-step processing">
+                        <div class="flow-icon"><i class="fas fa-filter"></i></div>
+                        <span class="flow-label">Process & Clean</span>
+                    </div>
+                    <i class="fas fa-arrow-right flow-arrow"></i>
+                    <div class="flow-step">
+                        <div class="flow-icon"><i class="fas fa-file-excel"></i></div>
+                        <span class="flow-label">Single Format</span>
+                    </div>
+                    <i class="fas fa-arrow-right flow-arrow"></i>
+                    <div class="flow-multiple">
+                        <div class="flow-icon" title="HR"><i class="fas fa-user-tie"></i></div>
+                        <div class="flow-icon" title="Accounts"><i class="fas fa-calculator"></i></div>
+                        <div class="flow-icon" title="Management"><i class="fas fa-chart-line"></i></div>
+                    </div>
+                    <span class="flow-label">All Departments</span>
+                </div>
+            </div>
+
+            <!-- Project 5 -->
+            <div class="project-card animate-on-scroll">
+                <div class="project-header">
+                    <div class="project-number">05</div>
+                    <div>
+                        <h3 class="project-title">Tally Accounts – Customized Cost Center & Transport Module</h3>
+                        <p class="project-desc">Custom financial tracking for accurate profitability analysis</p>
+                    </div>
+                </div>
+                <div class="project-features">
+                    <span class="feature-tag"><i class="fas fa-check"></i> Custom cost centers</span>
+                    <span class="feature-tag"><i class="fas fa-check"></i> Manpower tracking</span>
+                    <span class="feature-tag"><i class="fas fa-check"></i> Transport cost per project</span>
+                    <span class="feature-tag"><i class="fas fa-check"></i> Profitability analysis</span>
+                </div>
+                <div class="automation-flow" data-project="5">
+                    <div class="flow-step">
+                        <div class="flow-icon"><i class="fas fa-book"></i></div>
+                        <span class="flow-label">Tally System</span>
+                    </div>
+                    <i class="fas fa-arrow-right flow-arrow"></i>
+                    <div class="flow-step processing">
+                        <div class="flow-icon"><i class="fas fa-sitemap"></i></div>
+                        <span class="flow-label">Cost Centers</span>
+                    </div>
+                    <i class="fas fa-arrow-right flow-arrow"></i>
+                    <div class="flow-step">
+                        <div class="flow-icon"><i class="fas fa-truck"></i></div>
+                        <span class="flow-label">Transport Module</span>
+                    </div>
+                    <i class="fas fa-arrow-right flow-arrow"></i>
+                    <div class="flow-step">
+                        <div class="flow-icon"><i class="fas fa-chart-pie"></i></div>
+                        <span class="flow-label">Profit Reports</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 6 -->
+            <div class="project-card animate-on-scroll">
+                <div class="project-header">
+                    <div class="project-number">06</div>
+                    <div>
+                        <h3 class="project-title">AI-Based Transport & Vehicle Allocation System</h3>
+                        <p class="project-desc">Intelligent transport planning reducing costs and conflicts</p>
+                    </div>
+                </div>
+                <div class="project-features">
+                    <span class="feature-tag"><i class="fas fa-check"></i> AI-based planning</span>
+                    <span class="feature-tag"><i class="fas fa-check"></i> Seat capacity tracking</span>
+                    <span class="feature-tag"><i class="fas fa-check"></i> Project-vehicle matching</span>
+                    <span class="feature-tag"><i class="fas fa-check"></i> Driver & maintenance tracking</span>
+                </div>
+                <div class="automation-flow" data-project="6">
+                    <div class="flow-step">
+                        <div class="flow-icon"><i class="fas fa-robot"></i></div>
+                        <span class="flow-label">AI Engine</span>
+                    </div>
+                    <i class="fas fa-arrow-right flow-arrow"></i>
+                    <div class="flow-step">
+                        <div class="flow-icon"><i class="fas fa-bus"></i></div>
+                        <span class="flow-label">Vehicles</span>
+                    </div>
+                    <i class="fas fa-arrow-right flow-arrow"></i>
+                    <div class="flow-step processing">
+                        <div class="flow-icon"><i class="fas fa-chair"></i></div>
+                        <span class="flow-label">Seat Allocation</span>
+                    </div>
+                    <i class="fas fa-arrow-right flow-arrow"></i>
+                    <div class="flow-step">
+                        <div class="flow-icon"><i class="fas fa-project-diagram"></i></div>
+                        <span class="flow-label">Projects</span>
+                    </div>
+                    <i class="fas fa-arrow-right flow-arrow"></i>
+                    <div class="flow-step">
+                        <div class="flow-icon"><i class="fas fa-id-card"></i></div>
+                        <span class="flow-label">Drivers</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================
+         PROCESS SECTION
+    ================================ -->
+    <section class="section process-section">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll">How I Think</h2>
+            <p class="section-subtitle animate-on-scroll">A systematic approach to operational transformation</p>
+            
+            <div class="process-timeline">
+                <div class="process-step animate-on-scroll delay-1">
+                    <div class="process-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h4>Identify</h4>
+                    <p>Find manual problems & inefficiencies</p>
+                </div>
+                
+                <div class="process-step animate-on-scroll delay-2">
+                    <div class="process-icon">
+                        <i class="fas fa-pencil-ruler"></i>
+                    </div>
+                    <h4>Design</h4>
+                    <p>Architect the system solution</p>
+                </div>
+                
+                <div class="process-step animate-on-scroll delay-3">
+                    <div class="process-icon">
+                        <i class="fas fa-magic"></i>
+                    </div>
+                    <h4>Automate</h4>
+                    <p>Build the workflow automation</p>
+                </div>
+                
+                <div class="process-step animate-on-scroll delay-4">
+                    <div class="process-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h4>Monitor</h4>
+                    <p>Track & continuously improve</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================
+         SKILLS SECTION
+    ================================ -->
+    <section class="section tools-section" id="skills">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll">Professional Skills & Expertise</h2>
+            <p class="section-subtitle animate-on-scroll">Comprehensive capabilities in Administration, HR, IT Operations & Process Automation</p>
+            
+            <div class="tools-disclaimer animate-on-scroll">
+                <i class="fas fa-info-circle"></i>
+                Skills I use to manage operations — not technical services I provide
+            </div>
+            
+            <div class="tools-grid">
+                <!-- Core Administration Skills -->
+                <div class="tool-card animate-on-scroll delay-1">
+                    <div class="tool-icon">
+                        <i class="fas fa-keyboard"></i>
+                    </div>
+                    <h4>Typing Speed: 70 WPM</h4>
+                </div>
+                
+                <div class="tool-card animate-on-scroll delay-2">
+                    <div class="tool-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h4>Office Management</h4>
+                </div>
+                
+                <div class="tool-card animate-on-scroll delay-3">
+                    <div class="tool-icon">
+                        <i class="fas fa-file-contract"></i>
+                    </div>
+                    <h4>Document Management</h4>
+                </div>
+                
+                <div class="tool-card animate-on-scroll delay-4">
+                    <div class="tool-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h4>Vendor Management</h4>
+                </div>
+
+                <div class="tool-card animate-on-scroll delay-5">
+                    <div class="tool-icon">
+                        <i class="fas fa-warehouse"></i>
+                    </div>
+                    <h4>Facility Management</h4>
+                </div>
+
+                <div class="tool-card animate-on-scroll delay-6">
+                    <div class="tool-icon">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <h4>Budget Planning & Control</h4>
+                </div>
+
+                <!-- HR & Team Management -->
+                <div class="tool-card animate-on-scroll delay-1">
+                    <div class="tool-icon">
+                        <i class="fas fa-users-cog"></i>
+                    </div>
+                    <h4>Team Coordination</h4>
+                </div>
+
+                <div class="tool-card animate-on-scroll delay-2">
+                    <div class="tool-icon">
+                        <i class="fas fa-user-clock"></i>
+                    </div>
+                    <h4>Attendance & Leave Management</h4>
+                </div>
+
+                <div class="tool-card animate-on-scroll delay-3">
+                    <div class="tool-icon">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <h4>Meeting Coordination</h4>
+                </div>
+
+                <div class="tool-card animate-on-scroll delay-4">
+                    <div class="tool-icon">
+                        <i class="fas fa-plane-departure"></i>
+                    </div>
+                    <h4>Travel Management</h4>
+                </div>
+
+                <div class="tool-card animate-on-scroll delay-5">
+                    <div class="tool-icon">
+                        <i class="fas fa-boxes"></i>
+                    </div>
+                    <h4>Inventory Management</h4>
+                </div>
+
+                <!-- IT Administration Skills -->
+                <div class="tool-card animate-on-scroll delay-6">
+                    <div class="tool-icon">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h4>Network Administration</h4>
+                </div>
+
+                <div class="tool-card animate-on-scroll delay-1">
+                    <div class="tool-icon">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <h4>System Administration</h4>
+                </div>
+
+                <div class="tool-card animate-on-scroll delay-2">
+                    <div class="tool-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h4>IT Security & Compliance</h4>
+                </div>
+
+                <div class="tool-card animate-on-scroll delay-3">
+                    <div class="tool-icon">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <h4>Hardware/Software Management</h4>
+                </div>
+
+                <div class="tool-card animate-on-scroll delay-4">
+                    <div class="tool-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h4>IT Support Management</h4>
+                </div>
+
+                <div class="tool-card animate-on-scroll delay-5">
+                    <div class="tool-icon">
+                        <i class="fas fa-hdd"></i>
+                    </div>
+                    <h4>Backup & Recovery</h4>
+                </div>
+
+                <div class="tool-card animate-on-scroll delay-6">
+                    <div class="tool-icon">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <h4>Cloud Services Management</h4>
+                </div>
+
+                <div class="tool-card animate-on-scroll delay-1">
+                    <div class="tool-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h4>IT Procurement</h4>
+                </div>
+
+                <div class="tool-card animate-on-scroll delay-2">
+                    <div class="tool-icon">
+                        <i class="fas fa-key"></i>
+                    </div>
+                    <h4>License Management</h4>
+                </div>
+
+                <div class="tool-card animate-on-scroll delay-3">
+                    <div class="tool-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h4>IT Policy Development</h4>
+                </div>
+
+                <!-- Technical Tools & Software -->
+                <div class="tool-card animate-on-scroll delay-4">
+                    <div class="tool-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h4>ERP Systems (SAP, Oracle)</h4>
+                </div>
+                
+                <div class="tool-card animate-on-scroll delay-5">
+                    <div class="tool-icon">
+                        <i class="fas fa-file-excel"></i>
+                    </div>
+                    <h4>Advanced Excel & Macros</h4>
+                </div>
+                
+                <div class="tool-card animate-on-scroll delay-6">
+                    <div class="tool-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h4>Power BI & Data Analytics</h4>
+                </div>
+
+                <div class="tool-card animate-on-scroll delay-1">
+                    <div class="tool-icon">
+                        <i class="fas fa-table"></i>
+                    </div>
+                    <h4>MS Access & Databases</h4>
+                </div>
+                
+                <div class="tool-card animate-on-scroll delay-2">
+                    <div class="tool-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h4>AI & Automation Tools</h4>
+                </div>
+                
+                <div class="tool-card animate-on-scroll delay-3">
+                    <div class="tool-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <h4>Tally & Accounting Systems</h4>
+                </div>
+
+                <div class="tool-card animate-on-scroll delay-4">
+                    <div class="tool-icon">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <h4>Adobe Photoshop</h4>
+                </div>
+
+                <div class="tool-card animate-on-scroll delay-5">
+                    <div class="tool-icon">
+                        <i class="fas fa-drafting-compass"></i>
+                    </div>
+                    <h4>AutoCAD</h4>
+                </div>
+
+                <div class="tool-card animate-on-scroll delay-6">
+                    <div class="tool-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h4>Programming Logic & VBA</h4>
+                </div>
+
+                <div class="tool-card animate-on-scroll delay-1">
+                    <div class="tool-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h4>Web Development Basics</h4>
+                </div>
+
+                <div class="tool-card animate-on-scroll delay-2">
+                    <div class="tool-icon">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <h4>Process Mapping & Design</h4>
+                </div>
+
+                <div class="tool-card animate-on-scroll delay-3">
+                    <div class="tool-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h4>Workflow Automation</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================
+         ROLES SECTION
+    ================================ -->
+    <section class="section roles-section" id="roles">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll">Suitable Roles</h2>
+            <p class="section-subtitle animate-on-scroll">Positions where I deliver maximum impact</p>
+            
+            <div class="roles-grid">
+                <span class="role-badge animate-on-scroll delay-1">Administration Manager</span>
+                <span class="role-badge animate-on-scroll delay-2">HR & Administration Manager</span>
+                <span class="role-badge animate-on-scroll delay-3">IT Administration Manager</span>
+                <span class="role-badge animate-on-scroll delay-4">IT Operations Manager</span>
+                <span class="role-badge animate-on-scroll delay-5">Operations / Office Manager</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================
+         CTA SECTION
+    ================================ -->
+    <section class="cta-section">
+        <div class="container">
+            <h2 class="animate-on-scroll">Let's Connect</h2>
+            <p class="animate-on-scroll">Ready to discuss how I can transform your operations?</p>
+            
+            <div class="cta-buttons animate-on-scroll">
+                <a href="https://wa.me/+9710566796675" class="btn btn-primary" target="_blank">
+                    <i class="fab fa-whatsapp"></i>
+                    Contact on WhatsApp
+                </a>
+                <a href="mailto:mdmrazaa@gmail.com" class="btn btn-secondary">
+                    <i class="fas fa-envelope"></i>
+                    Email Me
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================
+         FOOTER
+    ================================ -->
+    <footer>
+        <p>&copy; 2024 Mohd Mustafa Raza. All rights reserved.</p>
+    </footer>
+
+    <!-- ================================
+         JAVASCRIPT
+    ================================ -->
+    <script>
+        // Create floating particles for waterfall effect
+        function createParticles() {
+            const container = document.getElementById('particles-container');
+            const particleCount = 40;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                // Random size
+                const size = Math.random() * 4 + 2;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                
+                // Random horizontal position
+                particle.style.left = Math.random() * 100 + '%';
+                
+                // Random animation duration
+                const duration = Math.random() * 3 + 4;
+                particle.style.animationDuration = duration + 's';
+                
+                // Random delay
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                
+                container.appendChild(particle);
+            }
+        }
+        
+        // Call on page load
+        createParticles();
+
+        // Scroll Animation Observer
+        document.addEventListener('DOMContentLoaded', function() {
+            // Intersection Observer for scroll animations
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        
+                        // Animate flow steps within project cards
+                        if (entry.target.classList.contains('project-card')) {
+                            const flowSteps = entry.target.querySelectorAll('.flow-step');
+                            const flowArrows = entry.target.querySelectorAll('.flow-arrow');
+                            
+                            flowSteps.forEach((step, index) => {
+                                setTimeout(() => {
+                                    step.classList.add('visible');
+                                }, index * 250);
+                            });
+                            
+                            flowArrows.forEach((arrow, index) => {
+                                setTimeout(() => {
+                                    arrow.classList.add('visible');
+                                }, (index * 250) + 125);
+                            });
+                        }
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all animated elements
+            document.querySelectorAll('.animate-on-scroll').forEach(el => {
+                observer.observe(el);
+            });
+
+            // Smooth scroll for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                    // Close mobile menu after click
+                    document.getElementById('headerNav').classList.remove('active');
+                });
+            });
+
+            // Header scroll effect
+            window.addEventListener('scroll', function() {
+                const header = document.querySelector('.header');
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            // Mobile menu toggle
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const headerNav = document.getElementById('headerNav');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                headerNav.classList.toggle('active');
+                const icon = this.querySelector('i');
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-times');
+            });
+        });
+    </script>
+
+</body>
+</html>
