@@ -3,176 +3,58 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mohd Mustafa Raza | Administration Manager | Process Automation</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Libre+Baskerville:wght@400;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>Mohd Mustafa Raza | Executive IT & Administration Director</title>
+    
+    <!-- ================================
+         LUXURY FONTS
+    ================================ -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800&family=Cardo:wght@400;700&family=Lora:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Luxury Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Splide.js for Luxury Carousel -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css">
+    
     <style>
         /* ================================
-           CSS VARIABLES & BASE STYLES
+           ETERNAL LUXURY VARIABLES
         ================================ */
         :root {
-            --navy: #1a365d;
-            --navy-light: #2c5282;
-            --charcoal: #2d3748;
-            --slate: #4a5568;
-            --gray-light: #f7fafc;
-            --accent: #3182ce;
-            --accent-light: #63b3ed;
-            --white: #ffffff;
-            --gradient-1: linear-gradient(135deg, #1a365d 0%, #2c5282 50%, #3182ce 100%);
-            --gradient-2: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
-            --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
-            --shadow-md: 0 4px 20px rgba(0,0,0,0.1);
-            --shadow-lg: 0 10px 40px rgba(0,0,0,0.12);
-            --shadow-hover: 0 20px 50px rgba(0,0,0,0.15);
+            /* Classic Luxury Colors */
+            --ivory: #fffff0;
+            --cream: #f5f5dc;
+            --champagne: #f7e7ce;
+            --gold: #d4af37;
+            --rose-gold: #b76e79;
+            --bronze: #cd7f32;
+            --charcoal: #36454f;
+            --navy: #000080;
+            --burgundy: #800020;
+            --emerald: #046307;
+            
+            /* Material Textures */
+            --marble: linear-gradient(135deg, #f8f8f8 0%, #e8e8e8 100%);
+            --velvet: linear-gradient(135deg, #6d071a 0%, #8b0000 100%);
+            --silk: linear-gradient(135deg, #f0e6d2 0%, #e8d8b6 100%);
+            --leather: linear-gradient(135deg, #3d2b1f 0%, #51361c 100%);
+            --crystal: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.7) 100%);
+            
+            /* Luxury Shadows */
+            --shadow-soft: 0 2px 30px rgba(0, 0, 0, 0.08);
+            --shadow-elegant: 0 10px 50px rgba(0, 0, 0, 0.12);
+            --shadow-luxury: 0 20px 80px rgba(0, 0, 0, 0.15);
+            --shadow-gold: 0 0 30px rgba(212, 175, 55, 0.3);
+            
+            /* Transitions */
+            --transition-slow: 1.2s cubic-bezier(0.215, 0.61, 0.355, 1);
+            --transition-medium: 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+            --transition-fast: 0.4s cubic-bezier(0.23, 1, 0.32, 1);
         }
 
         /* ================================
-           STICKY HEADER
+           RESET & BASE STYLES
         ================================ */
-        .header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 1000;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
-            transition: all 0.3s ease;
-        }
-
-        .header.scrolled {
-            background: rgba(255, 255, 255, 0.98);
-            box-shadow: 0 2px 30px rgba(0,0,0,0.1);
-        }
-
-        .header-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 16px 24px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .header-logo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .header-logo-img {
-            width: 45px;
-            height: 45px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 2px solid var(--accent);
-        }
-
-        .header-logo-text {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 1.2rem;
-            font-weight: 600;
-            color: var(--navy);
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-        }
-
-        .header-nav {
-            display: flex;
-            gap: 30px;
-            align-items: center;
-        }
-
-        .header-nav a {
-            text-decoration: none;
-            color: var(--charcoal);
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 500;
-            font-size: 0.9rem;
-            letter-spacing: 0.05em;
-            transition: color 0.3s ease;
-            position: relative;
-        }
-
-        .header-nav a::after {
-            content: '';
-            position: absolute;
-            bottom: -4px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--accent);
-            transition: width 0.3s ease;
-        }
-
-        .header-nav a:hover {
-            color: var(--accent);
-        }
-
-        .header-nav a:hover::after {
-            width: 100%;
-        }
-
-        .header-cta {
-            padding: 10px 24px;
-            background: var(--gradient-1);
-            color: white;
-            border-radius: 50px;
-            font-weight: 600;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .header-cta:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(49, 130, 206, 0.4);
-        }
-
-        .mobile-menu-btn {
-            display: none;
-            background: none;
-            border: none;
-            font-size: 1.5rem;
-            color: var(--navy);
-            cursor: pointer;
-        }
-
-        @media (max-width: 768px) {
-            .header-nav {
-                position: fixed;
-                top: 77px;
-                left: 0;
-                right: 0;
-                background: rgba(255, 255, 255, 0.98);
-                backdrop-filter: blur(10px);
-                flex-direction: column;
-                padding: 20px;
-                gap: 15px;
-                box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-                transform: translateY(-100%);
-                opacity: 0;
-                transition: all 0.3s ease;
-            }
-
-            .header-nav.active {
-                transform: translateY(0);
-                opacity: 1;
-            }
-
-            .mobile-menu-btn {
-                display: block;
-            }
-
-            .header-logo-text {
-                font-size: 1.1rem;
-            }
-        }
-
         * {
             margin: 0;
             padding: 0;
@@ -181,1783 +63,1993 @@
 
         html {
             scroll-behavior: smooth;
+            font-size: 16px;
         }
 
         body {
-            font-family: 'Libre Baskerville', Georgia, 'Times New Roman', serif;
-            background: var(--white);
+            font-family: 'Cardo', 'Times New Roman', serif;
+            background-color: var(--ivory);
             color: var(--charcoal);
             line-height: 1.8;
             overflow-x: hidden;
+            background-image: 
+                url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23d4af37' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', 'Times New Roman', serif;
             font-weight: 400;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-            letter-spacing: 0.01em;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
         }
 
         /* ================================
-           UTILITY CLASSES
+           LUXURY PRELOADER
         ================================ */
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 24px;
+        .luxury-preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--ivory);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 1s, visibility 1s;
         }
 
-        .section {
-            padding: 100px 0;
-        }
-
-        .section-title {
-            font-family: 'Cormorant Garamond', Georgia, serif;
-            font-size: 3.2rem;
-            font-weight: 600;
-            color: var(--navy);
-            text-align: center;
-            margin-bottom: 16px;
-            letter-spacing: 0.02em;
-        }
-
-        .section-subtitle {
-            text-align: center;
-            color: var(--slate);
-            font-size: 1.1rem;
-            margin-bottom: 60px;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        /* ================================
-           ANIMATIONS
-        ================================ */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes fadeInLeft {
-            from {
-                opacity: 0;
-                transform: translateX(-30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        @keyframes fadeInRight {
-            from {
-                opacity: 0;
-                transform: translateX(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        @keyframes gradientMove {
-            0%, 100% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-        }
-
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-        }
-
-        @keyframes flowRight {
-            0% { transform: translateX(-10px); opacity: 0; }
-            50% { opacity: 1; }
-            100% { transform: translateX(10px); opacity: 0; }
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
-        }
-
-        /* Waterfall particle animation */
-        @keyframes particleFall {
-            0% {
-                transform: translateY(-10px) translateX(0);
-                opacity: 0;
-            }
-            10% {
-                opacity: 0.8;
-            }
-            90% {
-                opacity: 0.8;
-            }
-            100% {
-                transform: translateY(100vh) translateX(30px);
-                opacity: 0;
-            }
-        }
-
-        @keyframes waveFlow {
-            0% {
-                transform: translateX(0) translateY(0);
-            }
-            50% {
-                transform: translateX(-25%) translateY(-15px);
-            }
-            100% {
-                transform: translateX(-50%) translateY(0);
-            }
-        }
-
-        .animate-on-scroll {
+        .luxury-preloader.hidden {
             opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            visibility: hidden;
         }
 
-        .animate-on-scroll.visible {
-            opacity: 1;
-            transform: translateY(0);
+        .preloader-content {
+            text-align: center;
         }
 
-        .delay-1 { transition-delay: 0.1s; }
-        .delay-2 { transition-delay: 0.2s; }
-        .delay-3 { transition-delay: 0.3s; }
-        .delay-4 { transition-delay: 0.4s; }
-        .delay-5 { transition-delay: 0.5s; }
-        .delay-6 { transition-delay: 0.6s; }
+        .preloader-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            color: var(--gold);
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .preloader-logo::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            animation: expandLine 2s ease-in-out infinite;
+        }
+
+        @keyframes expandLine {
+            0%, 100% { width: 0; opacity: 0; }
+            50% { width: 200px; opacity: 1; }
+        }
+
+        .preloader-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            color: var(--charcoal);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-top: 2rem;
+        }
 
         /* ================================
-           HERO SECTION
+           LUXURY HEADER - CLASSIC STYLE
         ================================ */
-        .hero {
+        .luxury-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            padding: 1.5rem 0;
+            transition: all var(--transition-medium);
+        }
+
+        .luxury-header.scrolled {
+            padding: 1rem 0;
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+
+        .brand-symbol {
+            width: 50px;
+            height: 50px;
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brand-symbol::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: conic-gradient(transparent, var(--gold), transparent);
+            animation: rotate 3s linear infinite;
+        }
+
+        @keyframes rotate {
+            100% { transform: rotate(360deg); }
+        }
+
+        .brand-symbol img {
+            width: 80%;
+            height: 80%;
+            border-radius: 50%;
+            object-fit: cover;
+            position: relative;
+            z-index: 1;
+            background: var(--ivory);
+        }
+
+        .brand-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--charcoal);
+            letter-spacing: 0.1em;
+        }
+
+        .brand-name span {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .luxury-nav {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            color: var(--charcoal);
+            text-decoration: none;
+            letter-spacing: 0.1em;
+            transition: color var(--transition-fast);
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width var(--transition-medium);
+        }
+
+        .nav-link:hover {
+            color: var(--gold);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link.active {
+            color: var(--gold);
+        }
+
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .contact-button {
+            padding: 12px 28px;
+            background: transparent;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            border-radius: 0;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            text-decoration: none;
+            letter-spacing: 0.1em;
+            transition: all var(--transition-fast);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gold);
+            transition: left var(--transition-medium);
+        }
+
+        .contact-button:hover::before {
+            left: 0;
+        }
+
+        .contact-button span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-button:hover {
+            color: var(--ivory);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--charcoal);
+            cursor: pointer;
+        }
+
+        /* ================================
+           LUXURY HERO SECTION
+        ================================ */
+        .luxury-hero {
             min-height: 100vh;
             display: flex;
             align-items: center;
             position: relative;
-            background: linear-gradient(135deg, #1a365d 0%, #2c5282 25%, #3182ce 50%, #2c5282 75%, #1a365d 100%);
-            background-size: 400% 400%;
-            animation: gradientMove 15s ease infinite;
             overflow: hidden;
-            padding-top: 77px;
+            padding-top: 120px;
+            background: var(--marble);
         }
 
-        .hero-container {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
-            align-items: center;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
-
-        .hero-photo-section {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            position: relative;
-            z-index: 2;
-        }
-
-        .hero-photo-frame {
-            position: relative;
-            width: 350px;
-            height: 350px;
-        }
-
-        .hero-photo-bg {
-            position: absolute;
-            inset: 0;
-            background: rgba(255,255,255,0.1);
-            border-radius: 50%;
-            animation: pulse 3s ease-in-out infinite;
-        }
-
-        .hero-photo-placeholder {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            overflow: hidden;
-            border: 4px solid rgba(255,255,255,0.3);
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .hero-photo-placeholder img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .hero-photo-placeholder i {
-            font-size: 4rem;
-            color: rgba(255,255,255,0.4);
-        }
-
-        .photo-upload-hint {
-            position: absolute;
-            bottom: -40px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: rgba(255,255,255,0.15);
-            backdrop-filter: blur(10px);
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 0.75rem;
-            color: rgba(255,255,255,0.7);
-            white-space: nowrap;
-        }
-
-        .hero::before {
-            content: '';
+        .hero-background {
             position: absolute;
             top: 0;
             left: 0;
             right: 0;
             bottom: 0;
-            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-            opacity: 0.5;
+            opacity: 0.1;
+            background-image: 
+                radial-gradient(circle at 20% 50%, var(--gold) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, var(--rose-gold) 0%, transparent 50%);
         }
 
-        /* Floating particles - waterfall effect */
-        .particle {
-            position: absolute;
-            background: rgba(255, 255, 255, 0.7);
-            border-radius: 50%;
-            pointer-events: none;
-            animation: particleFall linear infinite;
-        }
-
-        /* Wave container for mountain/water feel */
-        .wave-container {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 200px;
-            overflow: hidden;
-            opacity: 0.15;
-        }
-
-        .wave {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 200%;
-            height: 100%;
-            background: linear-gradient(to top, rgba(255, 255, 255, 0.2), transparent);
-            animation: waveFlow 10s ease-in-out infinite;
-        }
-
-        .wave:nth-child(2) {
-            animation-duration: 15s;
-            animation-delay: -5s;
-            opacity: 0.7;
-        }
-
-        .wave:nth-child(3) {
-            animation-duration: 20s;
-            animation-delay: -10s;
-            opacity: 0.5;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 2;
-            text-align: left;
-            color: var(--white);
-        }
-
-        .hero-badge {
-            display: inline-block;
-            background: rgba(255,255,255,0.15);
-            backdrop-filter: blur(10px);
-            padding: 8px 24px;
-            border-radius: 50px;
-            font-size: 0.85rem;
-            font-weight: 500;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            margin-bottom: 30px;
-            border: 1px solid rgba(255,255,255,0.2);
-            animation: fadeInUp 0.8s ease forwards;
-        }
-
-        .hero-name {
-            font-family: 'Cormorant Garamond', Georgia, serif;
-            font-size: 4.5rem;
-            font-weight: 600;
-            margin-bottom: 20px;
-            animation: fadeInUp 0.8s ease 0.2s forwards;
-            opacity: 0;
-            letter-spacing: 0.03em;
-            line-height: 1.2;
-        }
-
-        .hero-title {
-            font-size: 1.4rem;
-            font-weight: 400;
-            opacity: 0;
-            margin-bottom: 30px;
-            animation: fadeInUp 0.8s ease 0.4s forwards;
-            color: rgba(255,255,255,0.9);
-        }
-
-        .hero-statement {
-            max-width: 700px;
+        .hero-container {
+            max-width: 1400px;
             margin: 0 auto;
-            font-size: 1.15rem;
-            line-height: 1.8;
-            opacity: 0;
-            animation: fadeInUp 0.8s ease 0.6s forwards;
-            color: rgba(255,255,255,0.85);
-            padding: 24px 32px;
-            background: rgba(255,255,255,0.08);
-            border-radius: 12px;
-            border: 1px solid rgba(255,255,255,0.1);
-        }
-
-        .hero-scroll {
-            position: absolute;
-            bottom: 40px;
-            left: 50%;
-            transform: translateX(-50%);
-            color: var(--white);
-            font-size: 0.85rem;
-            opacity: 0;
-            animation: fadeInUp 0.8s ease 0.8s forwards;
-        }
-
-        .hero-scroll i {
-            display: block;
-            margin-top: 10px;
-            animation: float 2s ease-in-out infinite;
-        }
-
-        /* ================================
-           VALUE SECTION
-        ================================ */
-        .value-section {
-            background: var(--gray-light);
-        }
-
-        .value-grid {
+            padding: 0 40px;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 30px;
-        }
-
-        .value-card {
-            background: var(--white);
-            padding: 40px 30px;
-            border-radius: 16px;
-            text-align: center;
-            box-shadow: var(--shadow-md);
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            border: 1px solid rgba(0,0,0,0.04);
-        }
-
-        .value-card:hover {
-            transform: translateY(-8px);
-            box-shadow: var(--shadow-hover);
-        }
-
-        .value-icon {
-            width: 70px;
-            height: 70px;
-            background: var(--gradient-1);
-            border-radius: 16px;
-            display: flex;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
             align-items: center;
-            justify-content: center;
-            margin: 0 auto 24px;
-            font-size: 1.8rem;
-            color: var(--white);
-            transition: transform 0.3s ease;
-        }
-
-        .value-card:hover .value-icon {
-            transform: scale(1.1) rotate(5deg);
-        }
-
-        .value-card h3 {
-            font-size: 1.15rem;
-            font-weight: 600;
-            color: var(--navy);
-            margin-bottom: 12px;
-        }
-
-        .value-card p {
-            color: var(--slate);
-            font-size: 0.95rem;
-            line-height: 1.6;
-        }
-
-        /* ================================
-           PROJECTS SECTION
-        ================================ */
-        .projects-section {
-            background: var(--white);
-        }
-
-        .project-card {
-            background: var(--white);
-            border-radius: 20px;
-            padding: 40px;
-            margin-bottom: 40px;
-            box-shadow: var(--shadow-md);
-            border: 1px solid rgba(0,0,0,0.05);
-            overflow: hidden;
-            transition: all 0.5s ease;
-        }
-
-        .project-card:hover {
-            box-shadow: var(--shadow-hover);
-            transform: translateY(-5px);
-        }
-
-        .project-header {
-            display: flex;
-            align-items: flex-start;
-            gap: 20px;
-            margin-bottom: 30px;
-        }
-
-        .project-number {
-            width: 50px;
-            height: 50px;
-            background: var(--gradient-1);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            color: var(--white);
-            font-size: 1.2rem;
-            flex-shrink: 0;
-        }
-
-        .project-title {
-            font-family: 'Cormorant Garamond', Georgia, serif;
-            font-size: 1.8rem;
-            font-weight: 600;
-            color: var(--navy);
-            margin-bottom: 8px;
-            letter-spacing: 0.01em;
-            line-height: 1.4;
-        }
-
-        .project-desc {
-            color: var(--slate);
-            font-size: 0.95rem;
-        }
-
-        .project-features {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 30px;
-        }
-
-        .feature-tag {
-            background: var(--gray-light);
-            padding: 8px 16px;
-            border-radius: 8px;
-            font-size: 0.85rem;
-            color: var(--charcoal);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            transition: all 0.3s ease;
-        }
-
-        .feature-tag:hover {
-            background: var(--accent);
-            color: white;
-        }
-
-        .feature-tag i {
-            color: var(--accent);
-            transition: all 0.3s ease;
-        }
-
-        .feature-tag:hover i {
-            color: white;
-        }
-
-        /* Automation Flow Visualization - ENHANCED */
-        .automation-flow {
-            background: linear-gradient(135deg, #f8fafc 0%, #edf2f7 100%);
-            border-radius: 16px;
-            padding: 40px 30px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 20px;
-            flex-wrap: wrap;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .flow-step {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-            opacity: 0;
-            transform: translateX(-20px);
-            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .flow-step.visible {
-            opacity: 1;
-            transform: translateX(0);
-        }
-
-        .flow-icon {
-            width: 60px;
-            height: 60px;
-            background: var(--white);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            color: var(--navy);
-            box-shadow: var(--shadow-sm);
-            border: 2px solid var(--gray-light);
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .flow-step:hover .flow-icon {
-            border-color: var(--accent);
-            transform: scale(1.15) rotate(5deg);
-            box-shadow: var(--shadow-md);
-        }
-
-        .flow-label {
-            font-size: 0.8rem;
-            color: var(--slate);
-            font-weight: 500;
-            text-align: center;
-            max-width: 80px;
-        }
-
-        .flow-arrow {
-            color: var(--accent);
-            font-size: 1.2rem;
-            opacity: 0;
-            transition: all 0.5s ease;
-            animation: flowRight 2s ease-in-out infinite;
-        }
-
-        .flow-arrow.visible {
-            opacity: 0.6;
-        }
-
-        /* Processing node special animation */
-        .flow-step.processing .flow-icon {
-            background: linear-gradient(135deg, #3182ce 0%, #2c5282 100%);
-            color: white;
-            animation: pulse 2s ease-in-out infinite;
-        }
-
-        /* Multiple icons animation */
-        .flow-multiple {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .flow-multiple .flow-icon {
-            width: 45px;
-            height: 45px;
-            font-size: 1rem;
-        }
-
-        /* ================================
-           PROCESS SECTION
-        ================================ */
-        .process-section {
-            background: var(--navy);
-            color: var(--white);
-        }
-
-        .process-section .section-title {
-            color: var(--white);
-        }
-
-        .process-section .section-subtitle {
-            color: rgba(255,255,255,0.7);
-        }
-
-        .process-timeline {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            flex-wrap: wrap;
-            gap: 20px;
-            position: relative;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .process-timeline::before {
-            content: '';
-            position: absolute;
-            top: 40px;
-            left: 60px;
-            right: 60px;
-            height: 2px;
-            background: rgba(255,255,255,0.2);
-            z-index: 0;
-        }
-
-        .process-step {
-            flex: 1;
-            min-width: 180px;
-            text-align: center;
             position: relative;
             z-index: 1;
         }
 
-        .process-icon {
-            width: 80px;
-            height: 80px;
-            background: rgba(255,255,255,0.1);
-            border: 2px solid rgba(255,255,255,0.3);
-            border-radius: 50%;
+        .hero-portrait {
+            position: relative;
+        }
+
+        .portrait-frame {
+            width: 400px;
+            height: 500px;
+            position: relative;
+            margin: 0 auto;
+        }
+
+        .portrait-frame::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            right: -20px;
+            bottom: -20px;
+            border: 2px solid var(--gold);
+            z-index: -1;
+        }
+
+        .portrait-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(0.1) contrast(1.1);
+            transition: filter var(--transition-medium);
+        }
+
+        .portrait-frame:hover .portrait-image {
+            filter: grayscale(0) contrast(1.2);
+        }
+
+        .portrait-decoration {
+            position: absolute;
+            bottom: -30px;
+            right: -30px;
+            width: 150px;
+            height: 150px;
+            background: var(--velvet);
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 0 auto 20px;
+            color: var(--ivory);
+            font-size: 2rem;
+        }
+
+        .hero-content {
+            position: relative;
+        }
+
+        .hero-pre-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            color: var(--gold);
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            display: block;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            font-weight: 400;
+            color: var(--charcoal);
+            line-height: 1.1;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .hero-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 0;
+            width: 100px;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        .hero-subtitle {
+            font-family: 'Cormorant Garamond', serif;
             font-size: 1.8rem;
-            transition: all 0.3s ease;
+            color: var(--charcoal);
+            font-weight: 300;
+            margin-bottom: 40px;
+            font-style: italic;
         }
 
-        .process-step:hover .process-icon {
-            background: var(--accent);
-            border-color: var(--accent);
-            transform: scale(1.1);
-        }
-
-        .process-step h4 {
-            font-size: 1rem;
-            font-weight: 600;
-            margin-bottom: 8px;
-        }
-
-        .process-step p {
-            font-size: 0.85rem;
-            color: rgba(255,255,255,0.6);
-        }
-
-        /* ================================
-           TOOLS SECTION
-        ================================ */
-        .tools-section {
-            background: var(--gray-light);
-        }
-
-        .tools-disclaimer {
-            text-align: center;
-            padding: 16px 24px;
-            background: rgba(49, 130, 206, 0.1);
-            border-radius: 10px;
-            color: var(--navy);
-            font-size: 0.95rem;
+        .hero-description {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: var(--charcoal);
             margin-bottom: 50px;
-            border: 1px solid rgba(49, 130, 206, 0.2);
+            border-left: 3px solid var(--gold);
+            padding-left: 30px;
         }
 
-        .tools-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 24px;
+        .hero-signature {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-top: 50px;
+            position: relative;
+            display: inline-block;
         }
 
-        .tool-card {
-            background: var(--white);
-            padding: 30px;
-            border-radius: 12px;
-            text-align: center;
-            box-shadow: var(--shadow-sm);
-            transition: all 0.3s ease;
-        }
-
-        .tool-card:hover {
-            transform: translateY(-5px);
-            box-shadow: var(--shadow-md);
-        }
-
-        .tool-icon {
-            width: 60px;
-            height: 60px;
-            background: var(--gradient-1);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 16px;
-            font-size: 1.5rem;
-            color: var(--white);
-            transition: transform 0.3s ease;
-        }
-
-        .tool-card:hover .tool-icon {
-            transform: scale(1.1) rotate(-5deg);
-        }
-
-        .tool-card h4 {
-            font-size: 0.95rem;
-            color: var(--navy);
-            font-weight: 600;
+        .hero-signature::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: -50px;
+            width: 40px;
+            height: 1px;
+            background: var(--gold);
         }
 
         /* ================================
-           ROLES SECTION
+           LUXURY PROJECTS GALLERY
         ================================ */
-        .roles-section {
-            background: var(--white);
+        .luxury-projects {
+            padding: 120px 0;
+            background: var(--cream);
         }
 
-        .roles-grid {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 16px;
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
         }
 
-        .role-badge {
-            padding: 16px 28px;
-            background: var(--white);
-            border: 2px solid var(--navy);
-            border-radius: 50px;
-            font-weight: 500;
-            color: var(--navy);
-            font-size: 0.95rem;
-            transition: all 0.3s ease;
-            cursor: default;
+        .section-pre-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            color: var(--gold);
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            margin-bottom: 15px;
         }
 
-        .role-badge:hover {
-            background: var(--navy);
-            color: var(--white);
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: var(--charcoal);
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        .section-description {
+            font-size: 1.2rem;
+            color: var(--charcoal);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .project-card {
+            background: var(--ivory);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            position: relative;
+            transition: transform var(--transition-medium);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-medium);
+        }
+
+        .project-card:hover .project-image img {
             transform: scale(1.05);
         }
 
-        /* ================================
-           CTA SECTION
-        ================================ */
-        .cta-section {
-            background: var(--gradient-1);
-            text-align: center;
-            padding: 80px 0;
-        }
-
-        .cta-section h2 {
-            font-family: 'Cormorant Garamond', Georgia, serif;
-            font-size: 3rem;
-            font-weight: 600;
-            color: var(--white);
-            margin-bottom: 16px;
-            letter-spacing: 0.02em;
-        }
-
-        .cta-section p {
-            color: rgba(255,255,255,0.8);
-            font-size: 1.1rem;
-            margin-bottom: 40px;
-        }
-
-        .cta-buttons {
+        .project-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
             display: flex;
+            align-items: center;
             justify-content: center;
-            gap: 20px;
-            flex-wrap: wrap;
+            opacity: 0;
+            transition: opacity var(--transition-medium);
         }
 
-        .btn {
-            padding: 16px 36px;
-            border-radius: 50px;
-            font-size: 1rem;
-            font-weight: 600;
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+
+        .project-view {
+            color: var(--ivory);
             text-decoration: none;
-            display: inline-flex;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            letter-spacing: 0.1em;
+            border: 1px solid var(--ivory);
+            padding: 12px 30px;
+            transition: all var(--transition-fast);
+        }
+
+        .project-view:hover {
+            background: var(--ivory);
+            color: var(--charcoal);
+        }
+
+        .project-content {
+            padding: 30px;
+        }
+
+        .project-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .project-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--charcoal);
+            margin-bottom: 15px;
+        }
+
+        .project-description {
+            color: var(--charcoal);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .project-tag {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.9rem;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            padding: 5px 15px;
+            letter-spacing: 0.1em;
+        }
+
+        /* ================================
+           LUXURY TIMELINE
+        ================================ */
+        .luxury-timeline {
+            padding: 120px 0;
+            background: var(--ivory);
+            position: relative;
+        }
+
+        .timeline-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            padding: 0 40px;
+        }
+
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1px;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 100px;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-date {
+            flex: 1;
+            padding: 0 50px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-date {
+            align-items: flex-end;
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) .timeline-date {
+            align-items: flex-start;
+            text-align: left;
+        }
+
+        .timeline-year {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .timeline-period {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            color: var(--charcoal);
+            letter-spacing: 0.1em;
+        }
+
+        .timeline-content {
+            flex: 2;
+            padding: 0 50px;
+            position: relative;
+        }
+
+        .timeline-marker {
+            position: absolute;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            background: var(--ivory);
+            border: 3px solid var(--gold);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-marker {
+            right: -10px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-marker {
+            left: -10px;
+        }
+
+        .timeline-card {
+            background: var(--cream);
+            padding: 40px;
+            border-left: 3px solid var(--gold);
+            position: relative;
+        }
+
+        .timeline-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -3px;
+            width: 3px;
+            height: 0;
+            background: var(--gold);
+            transition: height var(--transition-slow);
+        }
+
+        .timeline-item:hover .timeline-card::before {
+            height: 100%;
+        }
+
+        .timeline-role {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--charcoal);
+            margin-bottom: 10px;
+        }
+
+        .timeline-company {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            color: var(--gold);
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .timeline-description {
+            color: var(--charcoal);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .timeline-achievements {
+            list-style: none;
+        }
+
+        .timeline-achievements li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 10px;
+            color: var(--charcoal);
+        }
+
+        .timeline-achievements li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+            font-weight: bold;
+        }
+
+        /* ================================
+           LUXURY CERTIFICATES
+        ================================ */
+        .luxury-certificates {
+            padding: 120px 0;
+            background: var(--cream);
+        }
+
+        .certificates-slider {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .certificate-slide {
+            background: var(--ivory);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            padding: 40px;
+            text-align: center;
+            margin: 0 20px;
+            transition: transform var(--transition-medium);
+        }
+
+        .certificate-slide:hover {
+            transform: translateY(-10px);
+        }
+
+        .certificate-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gold);
+            color: var(--ivory);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 30px;
+            position: relative;
+        }
+
+        .certificate-icon::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border: 1px solid var(--gold);
+            z-index: -1;
+        }
+
+        .certificate-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--charcoal);
+            margin-bottom: 15px;
+        }
+
+        .certificate-issuer {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+
+        .certificate-date {
+            font-size: 0.9rem;
+            color: var(--charcoal);
+            margin-bottom: 20px;
+            letter-spacing: 0.1em;
+        }
+
+        .certificate-id {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            color: var(--charcoal);
+            background: rgba(212, 175, 55, 0.1);
+            padding: 8px 15px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .certificate-button {
+            display: inline-block;
+            padding: 10px 25px;
+            background: transparent;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            text-decoration: none;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+            transition: all var(--transition-fast);
+        }
+
+        .certificate-button:hover {
+            background: var(--gold);
+            color: var(--ivory);
+        }
+
+        /* ================================
+           LUXURY SKILLS
+        ================================ */
+        .luxury-skills {
+            padding: 120px 0;
+            background: var(--ivory);
+        }
+
+        .skills-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .skill-category {
+            background: var(--cream);
+            padding: 40px;
+            border-top: 3px solid var(--gold);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-category::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent, rgba(212, 175, 55, 0.05), transparent);
+            transform: translateX(-100%);
+            transition: transform var(--transition-medium);
+        }
+
+        .skill-category:hover::before {
+            transform: translateX(100%);
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .category-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gold);
+            color: var(--ivory);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .category-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--charcoal);
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-item {
+            position: relative;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            color: var(--charcoal);
+            transition: padding-left var(--transition-fast);
+        }
+
+        .skill-item:hover {
+            padding-left: 20px;
+        }
+
+        .skill-item:last-child {
+            border-bottom: none;
+        }
+
+        /* ================================
+           LUXURY CONTACT
+        ================================ */
+        .luxury-contact {
+            padding: 120px 0;
+            background: var(--cream);
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gold);
+            color: var(--ivory);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .contact-details h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--charcoal);
+            margin-bottom: 5px;
+        }
+
+        .contact-details p,
+        .contact-details a {
+            color: var(--charcoal);
+            text-decoration: none;
+            transition: color var(--transition-fast);
+        }
+
+        .contact-details a:hover {
+            color: var(--gold);
+        }
+
+        .contact-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all var(--transition-fast);
+        }
+
+        .social-link:hover {
+            background: var(--gold);
+            color: var(--ivory);
+        }
+
+        .contact-form {
+            background: var(--ivory);
+            padding: 50px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 30px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 10px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            color: var(--charcoal);
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: 15px;
+            background: transparent;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: var(--charcoal);
+            font-family: 'Cardo', serif;
+            font-size: 1rem;
+            transition: border-color var(--transition-fast);
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        .form-textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .submit-button {
+            padding: 15px 40px;
+            background: transparent;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gold);
+            transition: left var(--transition-medium);
+        }
+
+        .submit-button:hover::before {
+            left: 0;
+        }
+
+        .submit-button span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .submit-button:hover {
+            color: var(--ivory);
+        }
+
+        /* ================================
+           LUXURY FOOTER
+        ================================ */
+        .luxury-footer {
+            background: var(--charcoal);
+            color: var(--ivory);
+            padding: 80px 0 40px;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .footer-column h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: var(--ivory);
+            text-decoration: none;
+            font-family: 'Cardo', serif;
+            transition: color var(--transition-fast);
+            display: flex;
             align-items: center;
             gap: 10px;
-            transition: all 0.3s ease;
-            cursor: pointer;
-            border: none;
         }
 
-        .btn-primary {
-            background: var(--white);
-            color: var(--navy);
+        .footer-links a:hover {
+            color: var(--gold);
         }
 
-        .btn-primary:hover {
-            transform: scale(1.05) translateY(-2px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        .footer-links a i {
+            font-size: 0.8rem;
         }
 
-        .btn-secondary {
-            background: transparent;
-            color: var(--white);
-            border: 2px solid rgba(255,255,255,0.5);
-        }
-
-        .btn-secondary:hover {
-            background: rgba(255,255,255,0.1);
-            border-color: var(--white);
-        }
-
-        /* ================================
-           FOOTER
-        ================================ */
-        footer {
-            background: var(--charcoal);
-            color: rgba(255,255,255,0.6);
+        .footer-bottom {
             text-align: center;
-            padding: 30px;
+            padding-top: 40px;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            color: rgba(255, 255, 255, 0.7);
             font-size: 0.9rem;
         }
 
         /* ================================
            RESPONSIVE DESIGN
         ================================ */
+        @media (max-width: 1024px) {
+            .hero-container {
+                gap: 60px;
+            }
+            
+            .portrait-frame {
+                width: 350px;
+                height: 450px;
+            }
+            
+            .hero-title {
+                font-size: 4rem;
+            }
+            
+            .section-title {
+                font-size: 3rem;
+            }
+        }
+
         @media (max-width: 768px) {
+            .header-container {
+                padding: 0 20px;
+            }
+            
+            .luxury-nav {
+                position: fixed;
+                top: 90px;
+                left: 0;
+                right: 0;
+                background: rgba(255, 255, 255, 0.98);
+                flex-direction: column;
+                padding: 30px;
+                gap: 20px;
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: all var(--transition-medium);
+                border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            }
+            
+            .luxury-nav.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
             .hero-container {
                 grid-template-columns: 1fr;
-                gap: 40px;
-                text-align: center;
+                padding: 0 20px;
+                gap: 60px;
             }
-
-            .hero-content {
-                text-align: center;
+            
+            .portrait-frame {
+                width: 300px;
+                height: 400px;
             }
-
-            .hero-photo-frame {
-                width: 250px;
-                height: 250px;
-            }
-
-            .hero-name {
-                font-size: 2.5rem;
-            }
-
+            
             .hero-title {
-                font-size: 1.1rem;
+                font-size: 3rem;
             }
-
-            .hero-statement {
-                font-size: 1rem;
-                padding: 20px;
+            
+            .hero-subtitle {
+                font-size: 1.5rem;
             }
-
-            .section {
-                padding: 60px 0;
+            
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
             }
-
-            .section-title {
-                font-size: 2rem;
+            
+            .timeline-container::before {
+                left: 30px;
             }
-
-            .project-card {
-                padding: 24px;
+            
+            .timeline-item {
+                flex-direction: row !important;
             }
-
-            .project-title {
-                font-size: 1.25rem;
+            
+            .timeline-date {
+                flex: none;
+                width: 100px;
+                padding: 0;
+                align-items: flex-start !important;
+                text-align: left !important;
             }
-
-            .automation-flow {
-                padding: 20px;
-                gap: 15px;
+            
+            .timeline-content {
+                padding-left: 60px;
             }
-
-            .flow-icon {
-                width: 50px;
-                height: 50px;
-                font-size: 1.2rem;
+            
+            .timeline-marker {
+                left: -10px !important;
+                right: auto !important;
             }
-
-            .process-timeline::before {
-                display: none;
-            }
-
-            .process-step {
-                min-width: 140px;
-            }
-
-            .cta-section h2 {
-                font-size: 1.8rem;
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
             }
         }
 
         @media (max-width: 480px) {
-            .flow-arrow {
-                display: none;
+            .hero-title {
+                font-size: 2.5rem;
             }
-
-            .automation-flow {
-                flex-direction: column;
+            
+            .portrait-frame {
+                width: 250px;
+                height: 350px;
             }
-
-            .project-header {
-                flex-direction: column;
-                text-align: center;
+            
+            .section-title {
+                font-size: 2.5rem;
             }
-
-            .project-number {
-                margin: 0 auto;
+            
+            .contact-form {
+                padding: 30px;
             }
         }
     </style>
 </head>
 <body>
+    <!-- Luxury Preloader -->
+    <div class="luxury-preloader" id="preloader">
+        <div class="preloader-content">
+            <div class="preloader-logo">M.R</div>
+            <div class="preloader-text">Elegance in Excellence</div>
+        </div>
+    </div>
 
-    <!-- ================================
-         STICKY HEADER
-    ================================ -->
-    <header class="header">
-        <div class="header-content">
-            <div class="header-logo">
-                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='45' height='45' viewBox='0 0 45 45'%3E%3Ccircle cx='22.5' cy='22.5' r='22.5' fill='%233182ce'/%3E%3Ctext x='22.5' y='30' font-family='Arial' font-size='20' font-weight='bold' fill='white' text-anchor='middle'%3EMR%3C/text%3E%3C/svg%3E" alt="Logo" class="header-logo-img">
-                <span class="header-logo-text">Mustafa Raza</span>
-            </div>
-            <nav class="header-nav" id="headerNav">
-                <a href="#about">About</a>
-                <a href="#projects">Projects</a>
-                <a href="#skills">Skills</a>
-                <a href="#roles">Roles</a>
-                <a href="https://wa.me/+9710566796675" class="header-cta" target="_blank">
-                    <i class="fab fa-whatsapp"></i>
-                    Let's Talk
-                </a>
+    <!-- Luxury Header -->
+    <header class="luxury-header" id="header">
+        <div class="header-container">
+            <a href="#home" class="header-brand">
+                <div class="brand-symbol">
+                    <img src="https://www.mccgroupuae.ae/assets/team/raza.jpg" alt="Mustafa Raza">
+                </div>
+                <div class="brand-name">Mustafa <span>Raza</span></div>
+            </a>
+            
+            <nav class="luxury-nav" id="nav">
+                <div class="nav-item">
+                    <a href="#home" class="nav-link active">Home</a>
+                </div>
+                <div class="nav-item">
+                    <a href="#projects" class="nav-link">Projects</a>
+                </div>
+                <div class="nav-item">
+                    <a href="#timeline" class="nav-link">Journey</a>
+                </div>
+                <div class="nav-item">
+                    <a href="#certificates" class="nav-link">Credentials</a>
+                </div>
+                <div class="nav-item">
+                    <a href="#skills" class="nav-link">Expertise</a>
+                </div>
+                <div class="nav-item">
+                    <a href="#contact" class="nav-link">Contact</a>
+                </div>
             </nav>
-            <button class="mobile-menu-btn" id="mobileMenuBtn">
-                <i class="fas fa-bars"></i>
-            </button>
+            
+            <div class="header-actions">
+                <a href="https://wa.me/+9710566796675" class="contact-button" target="_blank">
+                    <span>Connect</span>
+                </a>
+                <button class="mobile-menu-btn" id="menuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
         </div>
     </header>
 
-    <!-- ================================
-         HERO SECTION
-    ================================ -->
-    <section class="hero" id="about">
-        <!-- Floating particles for waterfall effect -->
-        <div id="particles-container"></div>
-        
-        <!-- Wave animation -->
-        <div class="wave-container">
-            <div class="wave"></div>
-            <div class="wave"></div>
-            <div class="wave"></div>
-        </div>
-
+    <!-- Luxury Hero Section -->
+    <section class="luxury-hero" id="home">
+        <div class="hero-background"></div>
         <div class="hero-container">
-            <!-- Photo Section -->
-            <div class="hero-photo-section">
-                <div class="hero-photo-frame">
-                    <div class="hero-photo-bg"></div>
-                    <div class="hero-photo-placeholder">
-                        <img src="https://www.mccgroupuae.ae/assets/team/raza.jpg" alt="Mohd Mustafa Raza">
-                    </div>
+            <div class="hero-portrait">
+                <div class="portrait-frame">
+                    <img src="https://www.mccgroupuae.ae/assets/team/raza.jpg" alt="Mohd Mustafa Raza" class="portrait-image">
+                </div>
+                <div class="portrait-decoration">
+                    <i class="fas fa-crown"></i>
                 </div>
             </div>
-
-            <!-- Content Section -->
+            
             <div class="hero-content">
-                <div class="hero-badge">Executive Portfolio</div>
-                <h1 class="hero-name">Mohd Mustafa Raza</h1>
-                <p class="hero-title">Administration Manager | HR & IT Operations | Process Automation</p>
-                <div class="hero-statement">
-                    <i class="fas fa-quote-left" style="opacity: 0.5; margin-right: 10px;"></i>
-                    I design systems that manage people, processes, and operations — not technical repair work.
-                    <i class="fas fa-quote-right" style="opacity: 0.5; margin-left: 10px;"></i>
+                <span class="hero-pre-title">Executive Portfolio</span>
+                <h1 class="hero-title">Mohd Mustafa Raza</h1>
+                <h2 class="hero-subtitle">IT & Administration Director</h2>
+                
+                <div class="hero-description">
+                    <p>A distinguished professional with over eight years of refined expertise in orchestrating seamless integration of technology, administration, and human resources. Specializing in transforming complex operational challenges into elegant, efficient systems that drive organizational excellence.</p>
                 </div>
+                
+                <div class="hero-signature">M. Raza</div>
             </div>
+        </div>
+    </section>
+
+    <!-- Luxury Projects -->
+    <section class="luxury-projects" id="projects">
+        <div class="section-header">
+            <span class="section-pre-title">Signature Works</span>
+            <h2 class="section-title">Masterful Projects</h2>
+            <p class="section-description">A curated collection of transformative systems designed with precision and executed with excellence</p>
         </div>
         
-        <div class="hero-scroll">
-            <span>Scroll to explore</span>
-            <i class="fas fa-chevron-down"></i>
-        </div>
-    </section>
-
-    <!-- ================================
-         VALUE SECTION
-    ================================ -->
-    <section class="section value-section">
-        <div class="container">
-            <h2 class="section-title animate-on-scroll">What I Deliver</h2>
-            <p class="section-subtitle animate-on-scroll">Strategic operations management that transforms organizational efficiency</p>
-            
-            <div class="value-grid">
-                <div class="value-card animate-on-scroll delay-1">
-                    <div class="value-icon">
-                        <i class="fas fa-building"></i>
-                    </div>
-                    <h3>Administration & Office Operations Control</h3>
-                    <p>Streamlined administrative processes ensuring seamless day-to-day operations with measurable efficiency gains.</p>
-                </div>
-                
-                <div class="value-card animate-on-scroll delay-2">
-                    <div class="value-icon">
-                        <i class="fas fa-users-cog"></i>
-                    </div>
-                    <h3>HR Coordination & Workforce Governance</h3>
-                    <p>Comprehensive workforce management including attendance, compliance, and employee lifecycle administration.</p>
-                </div>
-                
-                <div class="value-card animate-on-scroll delay-3">
-                    <div class="value-icon">
-                        <i class="fas fa-handshake"></i>
-                    </div>
-                    <h3>Technology Procurement & Vendor Management</h3>
-                    <p>Strategic vendor relationships and procurement processes that optimize costs while ensuring quality delivery.</p>
-                </div>
-                
-                <div class="value-card animate-on-scroll delay-4">
-                    <div class="value-icon">
-                        <i class="fas fa-server"></i>
-                    </div>
-                    <h3>IT Operations & Systems Oversight</h3>
-                    <p>End-to-end IT operations management ensuring system reliability, security, and business continuity.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ================================
-         FLAGSHIP PROJECTS SECTION
-    ================================ -->
-    <section class="section projects-section" id="projects">
-        <div class="container">
-            <h2 class="section-title animate-on-scroll">Flagship Automation Projects</h2>
-            <p class="section-subtitle animate-on-scroll">Systems I designed to eliminate manual work and drive operational excellence</p>
-
+        <div class="projects-grid">
             <!-- Project 1 -->
-            <div class="project-card animate-on-scroll">
-                <div class="project-header">
+            <div class="project-card">
+                <div class="project-image">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Timesheet System">
+                    <div class="project-overlay">
+                        <a href="#" class="project-view">View Details</a>
+                    </div>
+                </div>
+                <div class="project-content">
                     <div class="project-number">01</div>
-                    <div>
-                        <h3 class="project-title">One-Click Automated Timesheet Email System</h3>
-                        <p class="project-desc">Transforming hours of manual work into a single-click operation</p>
+                    <h3 class="project-name">One-Click Timesheet System</h3>
+                    <p class="project-description">Transformed hours of manual labor into an elegant single-click operation, delivering flawless HTML emails to 1000+ recipients simultaneously.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Automation</span>
+                        <span class="project-tag">Efficiency</span>
+                        <span class="project-tag">Precision</span>
                     </div>
-                </div>
-                <div class="project-features">
-                    <span class="feature-tag"><i class="fas fa-check"></i> One-click HTML email generation</span>
-                    <span class="feature-tag"><i class="fas fa-check"></i> Auto-attached timesheets</span>
-                    <span class="feature-tag"><i class="fas fa-check"></i> 1000+ simultaneous recipients</span>
-                    <span class="feature-tag"><i class="fas fa-check"></i> Scheduled & error-free delivery</span>
-                </div>
-                <div class="automation-flow" data-project="1">
-                    <div class="flow-step">
-                        <div class="flow-icon"><i class="fas fa-mouse-pointer"></i></div>
-                        <span class="flow-label">One Click</span>
-                    </div>
-                    <i class="fas fa-arrow-right flow-arrow"></i>
-                    <div class="flow-step processing">
-                        <div class="flow-icon"><i class="fas fa-cogs"></i></div>
-                        <span class="flow-label">Process</span>
-                    </div>
-                    <i class="fas fa-arrow-right flow-arrow"></i>
-                    <div class="flow-step">
-                        <div class="flow-icon"><i class="fas fa-file-alt"></i></div>
-                        <span class="flow-label">HTML Email</span>
-                    </div>
-                    <i class="fas fa-arrow-right flow-arrow"></i>
-                    <div class="flow-step">
-                        <div class="flow-icon"><i class="fas fa-paperclip"></i></div>
-                        <span class="flow-label">Attach</span>
-                    </div>
-                    <i class="fas fa-arrow-right flow-arrow"></i>
-                    <div class="flow-multiple">
-                        <div class="flow-icon"><i class="fas fa-user"></i></div>
-                        <div class="flow-icon"><i class="fas fa-user"></i></div>
-                        <div class="flow-icon"><i class="fas fa-user"></i></div>
-                    </div>
-                    <span class="flow-label">1000+ Clients</span>
                 </div>
             </div>
-
+            
             <!-- Project 2 -->
-            <div class="project-card animate-on-scroll">
-                <div class="project-header">
+            <div class="project-card">
+                <div class="project-image">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Visa Processing">
+                    <div class="project-overlay">
+                        <a href="#" class="project-view">View Details</a>
+                    </div>
+                </div>
+                <div class="project-content">
                     <div class="project-number">02</div>
-                    <div>
-                        <h3 class="project-title">Automated Supplier Attendance Notification System</h3>
-                        <p class="project-desc">Zero-touch daily attendance reporting to all suppliers</p>
-                    </div>
-                </div>
-                <div class="project-features">
-                    <span class="feature-tag"><i class="fas fa-check"></i> Daily ERP data extraction</span>
-                    <span class="feature-tag"><i class="fas fa-check"></i> Clean Excel format</span>
-                    <span class="feature-tag"><i class="fas fa-check"></i> Auto-emailed to suppliers</span>
-                    <span class="feature-tag"><i class="fas fa-check"></i> Zero manual follow-up</span>
-                </div>
-                <div class="automation-flow" data-project="2">
-                    <div class="flow-step">
-                        <div class="flow-icon"><i class="fas fa-database"></i></div>
-                        <span class="flow-label">ERP System</span>
-                    </div>
-                    <i class="fas fa-arrow-right flow-arrow"></i>
-                    <div class="flow-step processing">
-                        <div class="flow-icon"><i class="fas fa-cogs"></i></div>
-                        <span class="flow-label">Auto Extract</span>
-                    </div>
-                    <i class="fas fa-arrow-right flow-arrow"></i>
-                    <div class="flow-step">
-                        <div class="flow-icon"><i class="fas fa-filter"></i></div>
-                        <span class="flow-label">Clean Data</span>
-                    </div>
-                    <i class="fas fa-arrow-right flow-arrow"></i>
-                    <div class="flow-step">
-                        <div class="flow-icon"><i class="fas fa-file-excel"></i></div>
-                        <span class="flow-label">Excel Report</span>
-                    </div>
-                    <i class="fas fa-arrow-right flow-arrow"></i>
-                    <div class="flow-step">
-                        <div class="flow-icon"><i class="fas fa-envelope"></i></div>
-                        <span class="flow-label">Email Suppliers</span>
+                    <h3 class="project-name">UAE Visa Processing System</h3>
+                    <p class="project-description">Streamlined visa applications for 500+ employees with automated document validation and real-time GDRFA integration.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Compliance</span>
+                        <span class="project-tag">Integration</span>
+                        <span class="project-tag">Security</span>
                     </div>
                 </div>
             </div>
-
+            
             <!-- Project 3 -->
-            <div class="project-card animate-on-scroll">
-                <div class="project-header">
+            <div class="project-card">
+                <div class="project-image">
+                    <img src="https://images.unsplash.com/photo-1542744095-fcf48d80b0fd?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Payroll System">
+                    <div class="project-overlay">
+                        <a href="#" class="project-view">View Details</a>
+                    </div>
+                </div>
+                <div class="project-content">
                     <div class="project-number">03</div>
-                    <div>
-                        <h3 class="project-title">Automated Invoice & Timesheet Follow-Up Scheduler</h3>
-                        <p class="project-desc">Intelligent reminder system that eliminates payment delays</p>
-                    </div>
-                </div>
-                <div class="project-features">
-                    <span class="feature-tag"><i class="fas fa-check"></i> Auto timesheet follow-ups</span>
-                    <span class="feature-tag"><i class="fas fa-check"></i> Scheduled invoice reminders</span>
-                    <span class="feature-tag"><i class="fas fa-check"></i> Reduced payment delays</span>
-                    <span class="feature-tag"><i class="fas fa-check"></i> No manual chasing</span>
-                </div>
-                <div class="automation-flow" data-project="3">
-                    <div class="flow-step">
-                        <div class="flow-icon"><i class="fas fa-calendar-alt"></i></div>
-                        <span class="flow-label">Schedule Set</span>
-                    </div>
-                    <i class="fas fa-arrow-right flow-arrow"></i>
-                    <div class="flow-step processing">
-                        <div class="flow-icon"><i class="fas fa-clock"></i></div>
-                        <span class="flow-label">Timer Triggers</span>
-                    </div>
-                    <i class="fas fa-arrow-right flow-arrow"></i>
-                    <div class="flow-step">
-                        <div class="flow-icon"><i class="fas fa-bell"></i></div>
-                        <span class="flow-label">Reminder</span>
-                    </div>
-                    <i class="fas fa-arrow-right flow-arrow"></i>
-                    <div class="flow-step">
-                        <div class="flow-icon"><i class="fas fa-envelope-open-text"></i></div>
-                        <span class="flow-label">Email Sent</span>
-                    </div>
-                    <i class="fas fa-arrow-right flow-arrow"></i>
-                    <div class="flow-step">
-                        <div class="flow-icon"><i class="fas fa-check-circle"></i></div>
-                        <span class="flow-label">Confirmed</span>
+                    <h3 class="project-name">Automated Payroll Processing</h3>
+                    <p class="project-description">End-to-end payroll automation with WPS integration, ensuring MOHRE compliance and seamless bank transfers.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Finance</span>
+                        <span class="project-tag">Compliance</span>
+                        <span class="project-tag">Automation</span>
                     </div>
                 </div>
             </div>
-
+            
             <!-- Project 4 -->
-            <div class="project-card animate-on-scroll">
-                <div class="project-header">
+            <div class="project-card">
+                <div class="project-image">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Security System">
+                    <div class="project-overlay">
+                        <a href="#" class="project-view">View Details</a>
+                    </div>
+                </div>
+                <div class="project-content">
                     <div class="project-number">04</div>
-                    <div>
-                        <h3 class="project-title">ERP Attendance to Single-Format Excel Automation</h3>
-                        <p class="project-desc">Unified attendance data format for all departments</p>
-                    </div>
-                </div>
-                <div class="project-features">
-                    <span class="feature-tag"><i class="fas fa-check"></i> Auto-pull from ERP</span>
-                    <span class="feature-tag"><i class="fas fa-check"></i> Standardized format</span>
-                    <span class="feature-tag"><i class="fas fa-check"></i> Multi-department use</span>
-                    <span class="feature-tag"><i class="fas fa-check"></i> HR, Accounts, Management ready</span>
-                </div>
-                <div class="automation-flow" data-project="4">
-                    <div class="flow-step">
-                        <div class="flow-icon"><i class="fas fa-database"></i></div>
-                        <span class="flow-label">ERP Data</span>
-                    </div>
-                    <i class="fas fa-arrow-right flow-arrow"></i>
-                    <div class="flow-step processing">
-                        <div class="flow-icon"><i class="fas fa-filter"></i></div>
-                        <span class="flow-label">Process & Clean</span>
-                    </div>
-                    <i class="fas fa-arrow-right flow-arrow"></i>
-                    <div class="flow-step">
-                        <div class="flow-icon"><i class="fas fa-file-excel"></i></div>
-                        <span class="flow-label">Single Format</span>
-                    </div>
-                    <i class="fas fa-arrow-right flow-arrow"></i>
-                    <div class="flow-multiple">
-                        <div class="flow-icon" title="HR"><i class="fas fa-user-tie"></i></div>
-                        <div class="flow-icon" title="Accounts"><i class="fas fa-calculator"></i></div>
-                        <div class="flow-icon" title="Management"><i class="fas fa-chart-line"></i></div>
-                    </div>
-                    <span class="flow-label">All Departments</span>
-                </div>
-            </div>
-
-            <!-- Project 5 -->
-            <div class="project-card animate-on-scroll">
-                <div class="project-header">
-                    <div class="project-number">05</div>
-                    <div>
-                        <h3 class="project-title">Tally Accounts – Customized Cost Center & Transport Module</h3>
-                        <p class="project-desc">Custom financial tracking for accurate profitability analysis</p>
-                    </div>
-                </div>
-                <div class="project-features">
-                    <span class="feature-tag"><i class="fas fa-check"></i> Custom cost centers</span>
-                    <span class="feature-tag"><i class="fas fa-check"></i> Manpower tracking</span>
-                    <span class="feature-tag"><i class="fas fa-check"></i> Transport cost per project</span>
-                    <span class="feature-tag"><i class="fas fa-check"></i> Profitability analysis</span>
-                </div>
-                <div class="automation-flow" data-project="5">
-                    <div class="flow-step">
-                        <div class="flow-icon"><i class="fas fa-book"></i></div>
-                        <span class="flow-label">Tally System</span>
-                    </div>
-                    <i class="fas fa-arrow-right flow-arrow"></i>
-                    <div class="flow-step processing">
-                        <div class="flow-icon"><i class="fas fa-sitemap"></i></div>
-                        <span class="flow-label">Cost Centers</span>
-                    </div>
-                    <i class="fas fa-arrow-right flow-arrow"></i>
-                    <div class="flow-step">
-                        <div class="flow-icon"><i class="fas fa-truck"></i></div>
-                        <span class="flow-label">Transport Module</span>
-                    </div>
-                    <i class="fas fa-arrow-right flow-arrow"></i>
-                    <div class="flow-step">
-                        <div class="flow-icon"><i class="fas fa-chart-pie"></i></div>
-                        <span class="flow-label">Profit Reports</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Project 6 -->
-            <div class="project-card animate-on-scroll">
-                <div class="project-header">
-                    <div class="project-number">06</div>
-                    <div>
-                        <h3 class="project-title">AI-Based Transport & Vehicle Allocation System</h3>
-                        <p class="project-desc">Intelligent transport planning reducing costs and conflicts</p>
-                    </div>
-                </div>
-                <div class="project-features">
-                    <span class="feature-tag"><i class="fas fa-check"></i> AI-based planning</span>
-                    <span class="feature-tag"><i class="fas fa-check"></i> Seat capacity tracking</span>
-                    <span class="feature-tag"><i class="fas fa-check"></i> Project-vehicle matching</span>
-                    <span class="feature-tag"><i class="fas fa-check"></i> Driver & maintenance tracking</span>
-                </div>
-                <div class="automation-flow" data-project="6">
-                    <div class="flow-step">
-                        <div class="flow-icon"><i class="fas fa-robot"></i></div>
-                        <span class="flow-label">AI Engine</span>
-                    </div>
-                    <i class="fas fa-arrow-right flow-arrow"></i>
-                    <div class="flow-step">
-                        <div class="flow-icon"><i class="fas fa-bus"></i></div>
-                        <span class="flow-label">Vehicles</span>
-                    </div>
-                    <i class="fas fa-arrow-right flow-arrow"></i>
-                    <div class="flow-step processing">
-                        <div class="flow-icon"><i class="fas fa-chair"></i></div>
-                        <span class="flow-label">Seat Allocation</span>
-                    </div>
-                    <i class="fas fa-arrow-right flow-arrow"></i>
-                    <div class="flow-step">
-                        <div class="flow-icon"><i class="fas fa-project-diagram"></i></div>
-                        <span class="flow-label">Projects</span>
-                    </div>
-                    <i class="fas fa-arrow-right flow-arrow"></i>
-                    <div class="flow-step">
-                        <div class="flow-icon"><i class="fas fa-id-card"></i></div>
-                        <span class="flow-label">Drivers</span>
+                    <h3 class="project-name">Cybersecurity Monitoring</h3>
+                    <p class="project-description">Real-time threat detection and incident response system protecting sensitive organizational data across networks.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Security</span>
+                        <span class="project-tag">Monitoring</span>
+                        <span class="project-tag">Protection</span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ================================
-         PROCESS SECTION
-    ================================ -->
-    <section class="section process-section">
-        <div class="container">
-            <h2 class="section-title animate-on-scroll">How I Think</h2>
-            <p class="section-subtitle animate-on-scroll">A systematic approach to operational transformation</p>
+    <!-- Luxury Timeline -->
+    <section class="luxury-timeline" id="timeline">
+        <div class="section-header">
+            <span class="section-pre-title">Professional Journey</span>
+            <h2 class="section-title">A Timeline of Excellence</h2>
+            <p class="section-description">Eight years of progressive achievement, from foundational expertise to executive leadership</p>
+        </div>
+        
+        <div class="timeline-container">
+            <!-- Timeline Item 1 -->
+            <div class="timeline-item">
+                <div class="timeline-date">
+                    <div class="timeline-year">2022 - Present</div>
+                    <div class="timeline-period">2+ Years</div>
+                </div>
+                <div class="timeline-content">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-card">
+                        <h3 class="timeline-role">IT & Administration Director</h3>
+                        <div class="timeline-company">MCC Group of Companies, Dubai UAE</div>
+                        <p class="timeline-description">Leading technology and administrative operations for a premier organization with 500+ professionals, driving digital transformation and operational excellence.</p>
+                        <ul class="timeline-achievements">
+                            <li>Orchestrated 15+ automation systems saving 1000+ hours annually</li>
+                            <li>Managed technology procurement worth $2M+ with precision</li>
+                            <li>Achieved 40% operational efficiency improvement</li>
+                            <li>Implemented enterprise-level cybersecurity protocols</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
             
-            <div class="process-timeline">
-                <div class="process-step animate-on-scroll delay-1">
-                    <div class="process-icon">
-                        <i class="fas fa-search"></i>
-                    </div>
-                    <h4>Identify</h4>
-                    <p>Find manual problems & inefficiencies</p>
+            <!-- Timeline Item 2 -->
+            <div class="timeline-item">
+                <div class="timeline-date">
+                    <div class="timeline-year">2018 - 2022</div>
+                    <div class="timeline-period">4 Years</div>
                 </div>
-                
-                <div class="process-step animate-on-scroll delay-2">
-                    <div class="process-icon">
-                        <i class="fas fa-pencil-ruler"></i>
+                <div class="timeline-content">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-card">
+                        <h3 class="timeline-role">Cybersecurity Architect</h3>
+                        <div class="timeline-company">Enterprise Organizations, India</div>
+                        <p class="timeline-description">Specialized in designing and implementing robust security frameworks for large-scale enterprises, ensuring data integrity and regulatory compliance.</p>
+                        <ul class="timeline-achievements">
+                            <li>Developed comprehensive network security protocols</li>
+                            <li>Conducted enterprise vulnerability assessments</li>
+                            <li>Implemented disaster recovery solutions</li>
+                            <li>Trained 200+ professionals on security best practices</li>
+                        </ul>
                     </div>
-                    <h4>Design</h4>
-                    <p>Architect the system solution</p>
                 </div>
-                
-                <div class="process-step animate-on-scroll delay-3">
-                    <div class="process-icon">
-                        <i class="fas fa-magic"></i>
-                    </div>
-                    <h4>Automate</h4>
-                    <p>Build the workflow automation</p>
+            </div>
+            
+            <!-- Timeline Item 3 -->
+            <div class="timeline-item">
+                <div class="timeline-date">
+                    <div class="timeline-year">2014 - 2018</div>
+                    <div class="timeline-period">4 Years</div>
                 </div>
-                
-                <div class="process-step animate-on-scroll delay-4">
-                    <div class="process-icon">
-                        <i class="fas fa-chart-line"></i>
+                <div class="timeline-content">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-card">
+                        <h3 class="timeline-role">Technical Foundation</h3>
+                        <div class="timeline-company">Education & Early Career</div>
+                        <p class="timeline-description">Built a strong technical foundation through comprehensive education and practical experience in system administration and process optimization.</p>
+                        <ul class="timeline-achievements">
+                            <li>Four-year cybersecurity specialization</li>
+                            <li>Mastered IT infrastructure and networking</li>
+                            <li>Developed process automation methodologies</li>
+                            <li>Gained practical system administration experience</li>
+                        </ul>
                     </div>
-                    <h4>Monitor</h4>
-                    <p>Track & continuously improve</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ================================
-         SKILLS SECTION
-    ================================ -->
-    <section class="section tools-section" id="skills">
-        <div class="container">
-            <h2 class="section-title animate-on-scroll">Professional Skills & Expertise</h2>
-            <p class="section-subtitle animate-on-scroll">Comprehensive capabilities in Administration, HR, IT Operations & Process Automation</p>
-            
-            <div class="tools-disclaimer animate-on-scroll">
-                <i class="fas fa-info-circle"></i>
-                Skills I use to manage operations — not technical services I provide
+    <!-- Luxury Certificates -->
+    <section class="luxury-certificates" id="certificates">
+        <div class="section-header">
+            <span class="section-pre-title">Accreditations</span>
+            <h2 class="section-title">Professional Credentials</h2>
+            <p class="section-description">Validated expertise through internationally recognized certifications and qualifications</p>
+        </div>
+        
+        <div class="certificates-slider splide">
+            <div class="splide__track">
+                <div class="splide__list">
+                    <!-- Certificate 1 -->
+                    <div class="splide__slide">
+                        <div class="certificate-slide">
+                            <div class="certificate-icon">
+                                <i class="fas fa-network-wired"></i>
+                            </div>
+                            <h3 class="certificate-title">Computer Communications & Networks</h3>
+                            <div class="certificate-issuer">Saylor Academy</div>
+                            <div class="certificate-date">Issued August 2024</div>
+                            <div class="certificate-id">ID: 2455798627MR</div>
+                            <a href="#" class="certificate-button">Verify Credential</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Certificate 2 -->
+                    <div class="splide__slide">
+                        <div class="certificate-slide">
+                            <div class="certificate-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h3 class="certificate-title">Information Security</h3>
+                            <div class="certificate-issuer">Saylor Academy</div>
+                            <div class="certificate-date">Issued August 2024</div>
+                            <div class="certificate-id">ID: 6840060262MR</div>
+                            <a href="#" class="certificate-button">Verify Credential</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Certificate 3 -->
+                    <div class="splide__slide">
+                        <div class="certificate-slide">
+                            <div class="certificate-icon">
+                                <i class="fas fa-language"></i>
+                            </div>
+                            <h3 class="certificate-title">Business-Proficient English</h3>
+                            <div class="certificate-issuer">Saylor Academy</div>
+                            <div class="certificate-date">Issued August 2024</div>
+                            <div class="certificate-id">ID: 6081661453MR</div>
+                            <a href="#" class="certificate-button">Verify Credential</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Certificate 4 -->
+                    <div class="splide__slide">
+                        <div class="certificate-slide">
+                            <div class="certificate-icon">
+                                <i class="fas fa-sitemap"></i>
+                            </div>
+                            <h3 class="certificate-title">Organization & Management</h3>
+                            <div class="certificate-issuer">Saylor Academy</div>
+                            <div class="certificate-date">Issued August 2024</div>
+                            <div class="certificate-id">ID: 3668434246MR</div>
+                            <a href="#" class="certificate-button">Verify Credential</a>
+                        </div>
+                    </div>
+                </div>
             </div>
-            
-            <div class="tools-grid">
-                <!-- Core Administration Skills -->
-                <div class="tool-card animate-on-scroll delay-1">
-                    <div class="tool-icon">
-                        <i class="fas fa-keyboard"></i>
-                    </div>
-                    <h4>Typing Speed: 70 WPM</h4>
-                </div>
-                
-                <div class="tool-card animate-on-scroll delay-2">
-                    <div class="tool-icon">
-                        <i class="fas fa-building"></i>
-                    </div>
-                    <h4>Office Management</h4>
-                </div>
-                
-                <div class="tool-card animate-on-scroll delay-3">
-                    <div class="tool-icon">
-                        <i class="fas fa-file-contract"></i>
-                    </div>
-                    <h4>Document Management</h4>
-                </div>
-                
-                <div class="tool-card animate-on-scroll delay-4">
-                    <div class="tool-icon">
-                        <i class="fas fa-handshake"></i>
-                    </div>
-                    <h4>Vendor Management</h4>
-                </div>
+        </div>
+    </section>
 
-                <div class="tool-card animate-on-scroll delay-5">
-                    <div class="tool-icon">
-                        <i class="fas fa-warehouse"></i>
-                    </div>
-                    <h4>Facility Management</h4>
-                </div>
-
-                <div class="tool-card animate-on-scroll delay-6">
-                    <div class="tool-icon">
-                        <i class="fas fa-money-bill-wave"></i>
-                    </div>
-                    <h4>Budget Planning & Control</h4>
-                </div>
-
-                <!-- HR & Team Management -->
-                <div class="tool-card animate-on-scroll delay-1">
-                    <div class="tool-icon">
-                        <i class="fas fa-users-cog"></i>
-                    </div>
-                    <h4>Team Coordination</h4>
-                </div>
-
-                <div class="tool-card animate-on-scroll delay-2">
-                    <div class="tool-icon">
-                        <i class="fas fa-user-clock"></i>
-                    </div>
-                    <h4>Attendance & Leave Management</h4>
-                </div>
-
-                <div class="tool-card animate-on-scroll delay-3">
-                    <div class="tool-icon">
-                        <i class="fas fa-clipboard-list"></i>
-                    </div>
-                    <h4>Meeting Coordination</h4>
-                </div>
-
-                <div class="tool-card animate-on-scroll delay-4">
-                    <div class="tool-icon">
-                        <i class="fas fa-plane-departure"></i>
-                    </div>
-                    <h4>Travel Management</h4>
-                </div>
-
-                <div class="tool-card animate-on-scroll delay-5">
-                    <div class="tool-icon">
-                        <i class="fas fa-boxes"></i>
-                    </div>
-                    <h4>Inventory Management</h4>
-                </div>
-
-                <!-- IT Administration Skills -->
-                <div class="tool-card animate-on-scroll delay-6">
-                    <div class="tool-icon">
-                        <i class="fas fa-network-wired"></i>
-                    </div>
-                    <h4>Network Administration</h4>
-                </div>
-
-                <div class="tool-card animate-on-scroll delay-1">
-                    <div class="tool-icon">
-                        <i class="fas fa-server"></i>
-                    </div>
-                    <h4>System Administration</h4>
-                </div>
-
-                <div class="tool-card animate-on-scroll delay-2">
-                    <div class="tool-icon">
-                        <i class="fas fa-shield-alt"></i>
-                    </div>
-                    <h4>IT Security & Compliance</h4>
-                </div>
-
-                <div class="tool-card animate-on-scroll delay-3">
-                    <div class="tool-icon">
-                        <i class="fas fa-laptop"></i>
-                    </div>
-                    <h4>Hardware/Software Management</h4>
-                </div>
-
-                <div class="tool-card animate-on-scroll delay-4">
-                    <div class="tool-icon">
-                        <i class="fas fa-headset"></i>
-                    </div>
-                    <h4>IT Support Management</h4>
-                </div>
-
-                <div class="tool-card animate-on-scroll delay-5">
-                    <div class="tool-icon">
-                        <i class="fas fa-hdd"></i>
-                    </div>
-                    <h4>Backup & Recovery</h4>
-                </div>
-
-                <div class="tool-card animate-on-scroll delay-6">
-                    <div class="tool-icon">
-                        <i class="fas fa-cloud"></i>
-                    </div>
-                    <h4>Cloud Services Management</h4>
-                </div>
-
-                <div class="tool-card animate-on-scroll delay-1">
-                    <div class="tool-icon">
-                        <i class="fas fa-shopping-cart"></i>
-                    </div>
-                    <h4>IT Procurement</h4>
-                </div>
-
-                <div class="tool-card animate-on-scroll delay-2">
-                    <div class="tool-icon">
-                        <i class="fas fa-key"></i>
-                    </div>
-                    <h4>License Management</h4>
-                </div>
-
-                <div class="tool-card animate-on-scroll delay-3">
-                    <div class="tool-icon">
-                        <i class="fas fa-file-alt"></i>
-                    </div>
-                    <h4>IT Policy Development</h4>
-                </div>
-
-                <!-- Technical Tools & Software -->
-                <div class="tool-card animate-on-scroll delay-4">
-                    <div class="tool-icon">
-                        <i class="fas fa-database"></i>
-                    </div>
-                    <h4>ERP Systems (SAP, Oracle)</h4>
-                </div>
-                
-                <div class="tool-card animate-on-scroll delay-5">
-                    <div class="tool-icon">
-                        <i class="fas fa-file-excel"></i>
-                    </div>
-                    <h4>Advanced Excel & Macros</h4>
-                </div>
-                
-                <div class="tool-card animate-on-scroll delay-6">
-                    <div class="tool-icon">
-                        <i class="fas fa-chart-bar"></i>
-                    </div>
-                    <h4>Power BI & Data Analytics</h4>
-                </div>
-
-                <div class="tool-card animate-on-scroll delay-1">
-                    <div class="tool-icon">
-                        <i class="fas fa-table"></i>
-                    </div>
-                    <h4>MS Access & Databases</h4>
-                </div>
-                
-                <div class="tool-card animate-on-scroll delay-2">
-                    <div class="tool-icon">
-                        <i class="fas fa-robot"></i>
-                    </div>
-                    <h4>AI & Automation Tools</h4>
-                </div>
-                
-                <div class="tool-card animate-on-scroll delay-3">
-                    <div class="tool-icon">
-                        <i class="fas fa-calculator"></i>
-                    </div>
-                    <h4>Tally & Accounting Systems</h4>
-                </div>
-
-                <div class="tool-card animate-on-scroll delay-4">
-                    <div class="tool-icon">
-                        <i class="fas fa-paint-brush"></i>
-                    </div>
-                    <h4>Adobe Photoshop</h4>
-                </div>
-
-                <div class="tool-card animate-on-scroll delay-5">
-                    <div class="tool-icon">
-                        <i class="fas fa-drafting-compass"></i>
-                    </div>
-                    <h4>AutoCAD</h4>
-                </div>
-
-                <div class="tool-card animate-on-scroll delay-6">
-                    <div class="tool-icon">
-                        <i class="fas fa-code"></i>
-                    </div>
-                    <h4>Programming Logic & VBA</h4>
-                </div>
-
-                <div class="tool-card animate-on-scroll delay-1">
-                    <div class="tool-icon">
-                        <i class="fas fa-globe"></i>
-                    </div>
-                    <h4>Web Development Basics</h4>
-                </div>
-
-                <div class="tool-card animate-on-scroll delay-2">
-                    <div class="tool-icon">
-                        <i class="fas fa-project-diagram"></i>
-                    </div>
-                    <h4>Process Mapping & Design</h4>
-                </div>
-
-                <div class="tool-card animate-on-scroll delay-3">
-                    <div class="tool-icon">
+    <!-- Luxury Skills -->
+    <section class="luxury-skills" id="skills">
+        <div class="section-header">
+            <span class="section-pre-title">Core Competencies</span>
+            <h2 class="section-title">Areas of Expertise</h2>
+            <p class="section-description">A comprehensive skillset refined through years of practical experience and continuous learning</p>
+        </div>
+        
+        <div class="skills-container">
+            <!-- Skill Category 1 -->
+            <div class="skill-category">
+                <div class="category-header">
+                    <div class="category-icon">
                         <i class="fas fa-cogs"></i>
                     </div>
-                    <h4>Workflow Automation</h4>
+                    <h3 class="category-title">Process Automation</h3>
+                </div>
+                <ul class="skill-list">
+                    <li class="skill-item">Workflow Design & Optimization</li>
+                    <li class="skill-item">RPA Implementation</li>
+                    <li class="skill-item">Advanced Excel & VBA</li>
+                    <li class="skill-item">Power BI Analytics</li>
+                    <li class="skill-item">ERP Systems Integration</li>
+                </ul>
+            </div>
+            
+            <!-- Skill Category 2 -->
+            <div class="skill-category">
+                <div class="category-header">
+                    <div class="category-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="category-title">Cybersecurity</h3>
+                </div>
+                <ul class="skill-list">
+                    <li class="skill-item">Network Security Protocols</li>
+                    <li class="skill-item">Risk Assessment & Management</li>
+                    <li class="skill-item">Incident Response Planning</li>
+                    <li class="skill-item">Compliance Framework</li>
+                    <li class="skill-item">Data Protection Strategies</li>
+                </ul>
+            </div>
+            
+            <!-- Skill Category 3 -->
+            <div class="skill-category">
+                <div class="category-header">
+                    <div class="category-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3 class="category-title">Administration</h3>
+                </div>
+                <ul class="skill-list">
+                    <li class="skill-item">Office Operations Management</li>
+                    <li class="skill-item">Vendor & Contract Management</li>
+                    <li class="skill-item">Facility Administration</li>
+                    <li class="skill-item">Document Control Systems</li>
+                    <li class="skill-item">Budget Planning & Control</li>
+                </ul>
+            </div>
+            
+            <!-- Skill Category 4 -->
+            <div class="skill-category">
+                <div class="category-header">
+                    <div class="category-icon">
+                        <i class="fas fa-users-cog"></i>
+                    </div>
+                    <h3 class="category-title">HR Operations</h3>
+                </div>
+                <ul class="skill-list">
+                    <li class="skill-item">Team Leadership & Coordination</li>
+                    <li class="skill-item">Attendance & Leave Management</li>
+                    <li class="skill-item">Travel & Logistics Coordination</li>
+                    <li class="skill-item">Meeting & Event Management</li>
+                    <li class="skill-item">Inventory & Asset Tracking</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Luxury Contact -->
+    <section class="luxury-contact" id="contact">
+        <div class="section-header">
+            <span class="section-pre-title">Connect With Excellence</span>
+            <h2 class="section-title">Let's Create Something Remarkable</h2>
+            <p class="section-description">Ready to discuss how we can transform your organization's operations? Reach out for a consultation.</p>
+        </div>
+        
+        <div class="contact-container">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h3>Direct Line</h3>
+                        <p><a href="tel:+9710566796675">+971 056 679 6675</a></p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h3>Email Address</h3>
+                        <p><a href="mailto:mdmrazaa@gmail.com">mdmrazaa@gmail.com</a></p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h3>Location</h3>
+                        <p>Dubai, United Arab Emirates</p>
+                    </div>
+                </div>
+                
+                <div class="contact-social">
+                    <a href="#" class="social-link">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="#" class="social-link">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="https://wa.me/+9710566796675" class="social-link" target="_blank">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <!-- ================================
-         ROLES SECTION
-    ================================ -->
-    <section class="section roles-section" id="roles">
-        <div class="container">
-            <h2 class="section-title animate-on-scroll">Suitable Roles</h2>
-            <p class="section-subtitle animate-on-scroll">Positions where I deliver maximum impact</p>
             
-            <div class="roles-grid">
-                <span class="role-badge animate-on-scroll delay-1">Administration Manager</span>
-                <span class="role-badge animate-on-scroll delay-2">HR & Administration Manager</span>
-                <span class="role-badge animate-on-scroll delay-3">IT Administration Manager</span>
-                <span class="role-badge animate-on-scroll delay-4">IT Operations Manager</span>
-                <span class="role-badge animate-on-scroll delay-5">Operations / Office Manager</span>
+            <div class="contact-form">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label class="form-label">Your Name</label>
+                        <input type="text" class="form-input" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-input" placeholder="Enter your email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Subject</label>
+                        <input type="text" class="form-input" placeholder="Nature of your inquiry" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Message</label>
+                        <textarea class="form-textarea" placeholder="Describe your requirements..." required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-button">
+                        <span>Send Message</span>
+                    </button>
+                </form>
             </div>
         </div>
     </section>
 
-    <!-- ================================
-         CTA SECTION
-    ================================ -->
-    <section class="cta-section">
-        <div class="container">
-            <h2 class="animate-on-scroll">Let's Connect</h2>
-            <p class="animate-on-scroll">Ready to discuss how I can transform your operations?</p>
+    <!-- Luxury Footer -->
+    <footer class="luxury-footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Mustafa Raza</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#projects">Projects</a></li>
+                        <li><a href="#timeline">Journey</a></li>
+                        <li><a href="#certificates">Credentials</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Expertise</h3>
+                    <ul class="footer-links">
+                        <li><a href="#skills">Process Automation</a></li>
+                        <li><a href="#skills">Cybersecurity</a></li>
+                        <li><a href="#skills">Administration</a></li>
+                        <li><a href="#skills">HR Operations</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Connect</h3>
+                    <ul class="footer-links">
+                        <li><a href="tel:+9710566796675"><i class="fas fa-phone"></i> +971 056 679 6675</a></li>
+                        <li><a href="mailto:mdmrazaa@gmail.com"><i class="fas fa-envelope"></i> mdmrazaa@gmail.com</a></li>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> Dubai, UAE</a></li>
+                        <li><a href="https://wa.me/+9710566796675" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a></li>
+                    </ul>
+                </div>
+            </div>
             
-            <div class="cta-buttons animate-on-scroll">
-                <a href="https://wa.me/+9710566796675" class="btn btn-primary" target="_blank">
-                    <i class="fab fa-whatsapp"></i>
-                    Contact on WhatsApp
-                </a>
-                <a href="mailto:mdmrazaa@gmail.com" class="btn btn-secondary">
-                    <i class="fas fa-envelope"></i>
-                    Email Me
-                </a>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Mohd Mustafa Raza. All rights reserved. | Crafted with precision and elegance</p>
             </div>
         </div>
-    </section>
-
-    <!-- ================================
-         FOOTER
-    ================================ -->
-    <footer>
-        <p>&copy; 2024 Mohd Mustafa Raza. All rights reserved.</p>
     </footer>
 
-    <!-- ================================
-         JAVASCRIPT
-    ================================ -->
+    <!-- Splide.js -->
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    
     <script>
-        // Create floating particles for waterfall effect
-        function createParticles() {
-            const container = document.getElementById('particles-container');
-            const particleCount = 40;
-            
-            for (let i = 0; i < particleCount; i++) {
-                const particle = document.createElement('div');
-                particle.className = 'particle';
-                
-                // Random size
-                const size = Math.random() * 4 + 2;
-                particle.style.width = size + 'px';
-                particle.style.height = size + 'px';
-                
-                // Random horizontal position
-                particle.style.left = Math.random() * 100 + '%';
-                
-                // Random animation duration
-                const duration = Math.random() * 3 + 4;
-                particle.style.animationDuration = duration + 's';
-                
-                // Random delay
-                particle.style.animationDelay = Math.random() * 5 + 's';
-                
-                container.appendChild(particle);
-            }
-        }
-        
-        // Call on page load
-        createParticles();
+        // Luxury Preloader
+        window.addEventListener('load', function() {
+            const preloader = document.getElementById('preloader');
+            setTimeout(() => {
+                preloader.classList.add('hidden');
+            }, 2000);
+        });
 
-        // Scroll Animation Observer
+        // Initialize Splide Carousel
         document.addEventListener('DOMContentLoaded', function() {
-            // Intersection Observer for scroll animations
-            const observerOptions = {
-                root: null,
-                rootMargin: '0px',
-                threshold: 0.1
-            };
-
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                        
-                        // Animate flow steps within project cards
-                        if (entry.target.classList.contains('project-card')) {
-                            const flowSteps = entry.target.querySelectorAll('.flow-step');
-                            const flowArrows = entry.target.querySelectorAll('.flow-arrow');
-                            
-                            flowSteps.forEach((step, index) => {
-                                setTimeout(() => {
-                                    step.classList.add('visible');
-                                }, index * 250);
-                            });
-                            
-                            flowArrows.forEach((arrow, index) => {
-                                setTimeout(() => {
-                                    arrow.classList.add('visible');
-                                }, (index * 250) + 125);
-                            });
-                        }
-                    }
-                });
-            }, observerOptions);
-
-            // Observe all animated elements
-            document.querySelectorAll('.animate-on-scroll').forEach(el => {
-                observer.observe(el);
-            });
-
-            // Smooth scroll for anchor links
-            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-                anchor.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    const target = document.querySelector(this.getAttribute('href'));
-                    if (target) {
-                        target.scrollIntoView({
-                            behavior: 'smooth',
-                            block: 'start'
-                        });
-                    }
-                    // Close mobile menu after click
-                    document.getElementById('headerNav').classList.remove('active');
-                });
-            });
-
-            // Header scroll effect
-            window.addEventListener('scroll', function() {
-                const header = document.querySelector('.header');
-                if (window.scrollY > 50) {
-                    header.classList.add('scrolled');
-                } else {
-                    header.classList.remove('scrolled');
+            new Splide('.splide', {
+                type: 'loop',
+                perPage: 3,
+                perMove: 1,
+                gap: '30px',
+                pagination: false,
+                breakpoints: {
+                    1024: { perPage: 2 },
+                    768: { perPage: 1 }
                 }
-            });
+            }).mount();
+        });
 
-            // Mobile menu toggle
-            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-            const headerNav = document.getElementById('headerNav');
-            
-            mobileMenuBtn.addEventListener('click', function() {
-                headerNav.classList.toggle('active');
-                const icon = this.querySelector('i');
-                icon.classList.toggle('fa-bars');
-                icon.classList.toggle('fa-times');
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const nav = document.getElementById('nav');
+        
+        menuBtn.addEventListener('click', function() {
+            nav.classList.toggle('active');
+            const icon = this.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                nav.classList.remove('active');
+                menuBtn.querySelector('i').classList.remove('fa-times');
+                menuBtn.querySelector('i').classList.add('fa-bars');
             });
         });
-    </script>
 
+        // Header Scroll Effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Update active nav link
+                    document.querySelectorAll('.nav-link').forEach(link => {
+                        link.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                }
+            });
+        });
+
+        // Active Section Detection
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+        
+        window.addEventListener('scroll', () => {
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').substring(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Form Submission
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = this.querySelector('input[type="text"]').value;
+            const email = this.querySelector('input[type="email"]').value;
+            
+            // Show elegant success message
+            const message = document.createElement('div');
+            message.innerHTML = `
+                <div style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); 
+                background: var(--ivory); padding: 40px; border: 2px solid var(--gold); z-index: 10000; text-align: center;">
+                    <h3 style="font-family: 'Playfair Display', serif; color: var(--gold); margin-bottom: 20px;">
+                        Message Sent
+                    </h3>
+                    <p style="color: var(--charcoal); margin-bottom: 30px;">
+                        Thank you ${name}. Your inquiry has been received. I will respond to ${email} shortly.
+                    </p>
+                    <button onclick="this.parentElement.remove()" 
+                    style="padding: 10px 30px; background: transparent; color: var(--gold); 
+                    border: 1px solid var(--gold); cursor: pointer; font-family: 'Cormorant Garamond', serif;">
+                        Close
+                    </button>
+                </div>
+            `;
+            document.body.appendChild(message);
+            
+            this.reset();
+        });
+
+        // Project Card Animation
+        const projectCards = document.querySelectorAll('.project-card');
+        projectCards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                const number = card.querySelector('.project-number');
+                number.style.transform = 'scale(1.1)';
+                number.style.color = 'var(--burgundy)';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                const number = card.querySelector('.project-number');
+                number.style.transform = 'scale(1)';
+                number.style.color = 'var(--gold)';
+            });
+        });
+
+        // Timeline Animation
+        const timelineItems = document.querySelectorAll('.timeline-item');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.3 });
+
+        timelineItems.forEach(item => {
+            item.style.opacity = '0';
+            item.style.transform = 'translateY(50px)';
+            item.style.transition = 'opacity 1s, transform 1s';
+            observer.observe(item);
+        });
+
+        // Add subtle parallax effect to hero
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.luxury-hero');
+            const rate = scrolled * 0.5;
+            
+            if (hero) {
+                hero.style.backgroundPosition = `center ${rate}px`;
+            }
+        });
+    </script>
 </body>
 </html>
